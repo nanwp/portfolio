@@ -50,6 +50,10 @@ it calls `sceneRef.current?.setFocus(i)`.
 Every number in `lib/data/caseStudies.ts` (`impact`, `metrics`) comes from `experiences.json`. The hero readout and
 the HUD stream are visibly labelled as simulated. Keep it that way: if you add a metric, it needs a real source.
 
+The CV is generated, never hand-edited. `npm run cv` (needs `pip install reportlab`) rebuilds
+`static/Nanda_Wijaya_Putra_CV.pdf` from `profile.json` and `experiences.json`, the same files the site renders, and
+fails if the CV no longer fits on one A4 page. Edit the JSON, then rebuild.
+
 ## Next steps
 
 1. **Content:** add real throughput or latency numbers to the payments case study if they can be shared.

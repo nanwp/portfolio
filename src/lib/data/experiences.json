@@ -1,56 +1,70 @@
 [
 	{
 		"company": "Sekolah.mu (PT Semesta Integrasi Digital)",
-		"role": "Software Engineer, Backend",
-		"date": "Jan 2026 – Present",
 		"location": "Jakarta, Indonesia",
 		"context": "Leading Indonesian EdTech platform, nationwide blended-learning programs.",
-		"description": [
-			"Own 10 payment and billing microservices (Go, gRPC) powering learning-package purchases, voucher campaigns, and billing; designed idempotent payment handlers and event-driven workflows (NATS, AsyncQueue) to keep transactions consistent across squads.",
-			"Resolved user-impacting on-call incidents — failed payment-request creation, missing price data, and discount-calculation bugs — isolating root cause through logs, metrics, and traces, then shipping fixes with regression tests.",
-			"Drove observability adoption across the Payment-Finance domain by designing team-specific Grafana dashboards and alerting, surfacing silent NATS worker failures and process spikes before they reached production.",
-			"Integrated multiple third-party payment gateways and operated distributed data stores (PostgreSQL, MongoDB, Redis, Elasticsearch) for secure, high-throughput transaction processing.",
-			"Sustain 100% unit-test coverage on owned services and review merge requests for 3 peer engineers, spreading payment-domain knowledge across the squad."
-		],
-		"tags": ["Go", "gRPC", "NATS", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Grafana"]
-	},
-	{
-		"company": "Sekolah.mu (PT Semesta Integrasi Digital)",
-		"role": "Software Engineer (Freelance)",
-		"date": "Sep 2025 – Dec 2025",
-		"location": "Jakarta, Indonesia",
-		"context": "Digitalizing financial logistics for core operations.",
-		"description": [
-			"Accelerated the student transfer process by over 95% (2–3 days to 1–2 hours) by leading end-to-end development of a full-stack financial tracking system (Go, Vue.js) supporting the company's flexible-location policy.",
-			"Automated financial cross-checking and revenue calculation, instantly evaluating utilized versus forfeited funds and price adjustments across branches, eliminating error-prone manual validation.",
-			"Engineered Go REST APIs with strict access control and 100% unit-test coverage for financial auditability, unifying Operations and Finance onto one platform with one-click approvals."
-		],
-		"tags": ["Go", "Vue.js", "REST API", "PostgreSQL"]
+		"roles": [
+			{
+				"title": "Software Engineer, Backend",
+				"type": "Full-time",
+				"date": "Jan 2026 – Present",
+				"description": [
+					"Own 10 payment and billing microservices (Go, gRPC) for learning-package purchases and voucher campaigns; designed idempotent payment handlers and event-driven workflows (NATS, AsyncQueue) to keep transactions consistent across squads.",
+					"Resolved user-impacting on-call incidents — failed payment-request creation, missing price data, and discount-calculation bugs — isolating root cause through logs, metrics, and traces, then shipping fixes with regression tests.",
+					"Drove observability adoption across the Payment-Finance domain by designing team-specific Grafana dashboards and alerting, surfacing silent NATS worker failures and process spikes before they impacted users.",
+					"Integrated multiple third-party payment gateways and operated distributed data stores (PostgreSQL, MongoDB, Redis, Elasticsearch) for secure, high-throughput transaction processing.",
+					"Sustain 100% unit-test coverage on owned services and review merge requests for 3 peer engineers, spreading payment-domain knowledge across the squad."
+				],
+				"tags": ["Go", "gRPC", "NATS", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Grafana"]
+			},
+			{
+				"title": "Software Engineer",
+				"type": "Freelance",
+				"date": "Sep 2025 – Dec 2025",
+				"focus": "Digitalizing financial logistics for core operations.",
+				"description": [
+					"Accelerated the student transfer process by over 95% (2–3 days to 1–2 hours) by leading end-to-end development of a full-stack financial tracking system (Go, Vue.js) supporting the company's flexible-location policy.",
+					"Automated financial cross-checking and revenue calculation, instantly evaluating utilized versus forfeited funds and price adjustments across branches, eliminating error-prone manual validation.",
+					"Engineered Go REST APIs with strict access control for financial auditability, unifying Operations and Finance onto one platform with one-click approvals."
+				],
+				"tags": ["Go", "Vue.js", "REST API", "PostgreSQL"]
+			}
+		]
 	},
 	{
 		"company": "Apotek Roxy (PT Kreanova Pharmaret)",
-		"role": "DevSecOps Engineer (Freelance)",
-		"date": "Jan 2025 – Sep 2025",
 		"location": "Jakarta, Indonesia",
 		"context": "Pharmaceutical retail chain launching its first e-commerce channel.",
-		"description": [
-			"Designed and implemented a highly available, scalable AWS architecture (ECS, EC2, RDS, ALB) for a new customer-facing e-commerce platform, driving the company's retail digitalization.",
-			"Architected an end-to-end observability stack (Grafana, Prometheus, Loki) for real-time traffic monitoring and anomaly detection on retail transactions.",
-			"Automated microservice deployments with Kubernetes (Helm) and Docker for dynamic auto-scaling under traffic spikes, and cut deployment time 60% via GitLab CI."
-		],
-		"tags": ["AWS", "Kubernetes", "Helm", "Docker", "Grafana", "GitLab CI"]
+		"roles": [
+			{
+				"title": "DevOps Engineer",
+				"type": "Freelance",
+				"date": "Jan 2025 – Sep 2025",
+				"description": [
+					"Designed and implemented a highly available AWS architecture (ALB, EC2, RDS) for a new customer-facing e-commerce platform, with a hybrid compute layer: part of the services on ECS, the rest on Kubernetes.",
+					"Architected an end-to-end observability stack (Grafana, Prometheus, Loki) for real-time traffic monitoring and anomaly detection on retail transactions.",
+					"Automated deployments of the Kubernetes-hosted microservices with Helm and Docker, auto-scaling them under traffic spikes, and cut deployment time by 60% via GitLab CI."
+				],
+				"tags": ["AWS", "ECS", "Kubernetes", "Helm", "Docker", "Grafana", "GitLab CI"]
+			}
+		]
 	},
 	{
 		"company": "PT Busanid Techno Asia",
-		"role": "Backend Developer",
-		"date": "Jan 2024 – Jun 2025",
 		"location": "Jakarta, Indonesia",
 		"context": "IT consulting firm delivering scalable solutions for Indonesian enterprises.",
-		"description": [
-			"ERP System Migration: Refactored Laravel services into Go and eliminated N+1 query patterns, cutting API response time from 5s to 100ms.",
-			"E-Commerce Platform: Built Go backend services with tuned PostgreSQL queries and instrumented core microservices with OpenTelemetry for distributed tracing.",
-			"Retail Data Synchronization: Built real-time transaction and stock sync across outlets using Apache Kafka, deploying per-outlet microservices with Docker."
-		],
-		"tags": ["Go", "Kafka", "Docker", "OpenTelemetry", "PostgreSQL"]
+		"roles": [
+			{
+				"title": "Backend Developer",
+				"type": "Full-time",
+				"date": "Jan 2024 – Jun 2025",
+				"description": [
+					"ERP System Migration: Rewrote Laravel services in Go and eliminated N+1 queries, cutting API response time from 5s to 100ms.",
+					"E-Commerce Platform: Built Go backend services with tuned PostgreSQL queries and instrumented core microservices with OpenTelemetry for distributed tracing.",
+					"Retail Data Synchronization: Built real-time transaction and stock sync across outlets using Apache Kafka, deploying per-outlet microservices with Docker."
+				],
+				"tags": ["Go", "Kafka", "Docker", "OpenTelemetry", "PostgreSQL"]
+			}
+		]
 	}
 ]

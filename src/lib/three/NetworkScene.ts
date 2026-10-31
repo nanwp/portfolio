@@ -30,6 +30,19 @@ export interface SceneState {
 	dim: number;
 }
 
+const STATE_KEYS: (keyof SceneState)[] = [
+	'camX',
+	'camY',
+	'camZ',
+	'lookX',
+	'lookY',
+	'lookZ',
+	'explode',
+	'telemetry',
+	'shift',
+	'dim'
+];
+
 export const STAGES: Record<StageName, SceneState> = {
 	hero: {
 		camX: 0,
@@ -597,10 +610,8 @@ export class NetworkScene {
 
 		if (this.reducedMotion) {
 			// Only re-render when scroll changes the state; nothing animates on its own.
-			const key =
-				Object.values(this.state)
-					.map((v) => v.toFixed(3))
-					.join() + `|${this.layerIndex}`;
+			// Read the known keys only: GSAP stores its own `_gsap` cache object on the tween target.
+			const key = STATE_KEYS.map((k) => this.state[k].toFixed(3)).join() + `|${this.layerIndex}`;
 			if (key === this.lastStateKey) return;
 			this.lastStateKey = key;
 			this.applyState(0, t);

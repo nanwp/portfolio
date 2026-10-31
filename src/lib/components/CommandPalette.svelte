@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { tick } from 'svelte';
 	import { ui } from '$lib/stores/ui.svelte';
+	import { profile, linkedinHandle } from '$lib/data/profile';
 
 	interface Command {
 		group: string;
@@ -47,8 +48,8 @@
 		{
 			group: 'Links',
 			label: 'LinkedIn',
-			hint: 'in/nanwp',
-			run: open('https://linkedin.com/in/nanwp')
+			hint: linkedinHandle,
+			run: open(profile.links.linkedin)
 		},
 		{ group: 'Links', label: 'Medium', hint: '@nanwp', run: open('https://medium.com/@nanwp') }
 	];

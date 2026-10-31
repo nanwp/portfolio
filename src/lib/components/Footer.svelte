@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Terminal from './Terminal.svelte';
-	import { profile } from '$lib/data/profile';
+	import { profile, linkedinHandle } from '$lib/data/profile';
 
 	let time = $state('--:--:--');
 	let copied = $state(false);
@@ -32,7 +32,7 @@
 
 	const socials = [
 		{ label: 'GitHub', href: 'https://github.com/nanwp', handle: '@nanwp' },
-		{ label: 'LinkedIn', href: 'https://linkedin.com/in/nanwp', handle: 'in/nanwp' },
+		{ label: 'LinkedIn', href: profile.links.linkedin, handle: linkedinHandle },
 		{ label: 'Medium', href: 'https://medium.com/@nanwp', handle: '@nanwp' },
 		{ label: 'Email', href: 'mailto:nanwp.dev@gmail.com', handle: 'nanwp.dev@gmail.com' }
 	];

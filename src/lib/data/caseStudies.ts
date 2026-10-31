@@ -69,7 +69,7 @@ export const caseStudies: CaseStudy[] = [
 		outcome: [
 			'Silent NATS worker failures and process spikes now surface before they reach production users.',
 			'On-call incidents (failed payment-request creation, missing price data, discount-calculation bugs) root-caused via logs, metrics and traces, and fixed with regression tests.',
-			'100% unit-test coverage on owned services; payment-domain knowledge spread through code review for 3 peers.'
+			'Payment-domain knowledge spread through merge-request review for 3 peer engineers.'
 		]
 	},
 	{
@@ -141,7 +141,7 @@ export const caseStudies: CaseStudy[] = [
 		metrics: [
 			{ value: '−95%', label: 'transfer time' },
 			{ value: '2–3d → 1–2h', label: 'per student transfer' },
-			{ value: '100%', label: 'unit-test coverage' }
+			{ value: '1-click', label: 'Ops & Finance approvals' }
 		],
 		tags: ['Go', 'Vue.js', 'REST', 'PostgreSQL', 'Access control'],
 		diagram: {
@@ -170,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
 		],
 		outcome: [
 			'Transfer time cut by over 95%, from 2–3 days to 1–2 hours.',
-			'Error-prone manual validation eliminated; 100% unit-test coverage for financial auditability.'
+			'Error-prone manual validation eliminated; Operations and Finance approve transfers on one platform.'
 		]
 	},
 	{
@@ -274,19 +274,19 @@ export const caseStudies: CaseStudy[] = [
 		org: 'Apotek Roxy',
 		period: '2025',
 		summary:
-			'Designed the AWS architecture, Kubernetes deployment workflow and observability stack for a newly launched customer-facing e-commerce platform.',
+			'Designed a hybrid ECS + Kubernetes architecture on AWS, its deployment pipeline and the observability stack for a newly launched customer-facing e-commerce platform.',
 		metrics: [
 			{ value: '−60%', label: 'deployment time' },
 			{ value: 'auto', label: 'scaling for spikes' },
 			{ value: 'LGTM', label: 'Loki · Grafana · Prom' }
 		],
-		tags: ['AWS', 'Kubernetes', 'Helm', 'Docker', 'GitLab CI', 'Prometheus'],
+		tags: ['AWS', 'ECS', 'Kubernetes', 'Helm', 'Docker', 'GitLab CI', 'Prometheus'],
 		diagram: {
 			nodes: [
 				{ id: 'users', label: 'shoppers', x: 30, y: 80, kind: 'client' },
 				{ id: 'alb', label: 'ALB', x: 110, y: 80, kind: 'infra' },
 				{ id: 'k8s', label: 'k8s services', x: 195, y: 50, kind: 'service' },
-				{ id: 'ecs', label: 'ECS / EC2', x: 195, y: 120, kind: 'service' },
+				{ id: 'ecs', label: 'ECS services', x: 195, y: 120, kind: 'service' },
 				{ id: 'rds', label: 'RDS', x: 285, y: 50, kind: 'store' },
 				{ id: 'obs', label: 'Grafana', x: 285, y: 120, kind: 'obs' }
 			],
@@ -302,8 +302,8 @@ export const caseStudies: CaseStudy[] = [
 		problem:
 			'A brand-new e-commerce platform needed to be highly available from launch, absorb traffic spikes, and let the team ship features quickly.',
 		approach: [
-			'AWS architecture on ECS, EC2, RDS and ALB.',
-			'Microservices deployed with Helm charts and Kubernetes manifests, with auto-scaling for traffic spikes.',
+			'ALB in front of a hybrid compute layer: part of the services on ECS, the rest on Kubernetes, all backed by RDS.',
+			'Kubernetes-hosted microservices deployed with Helm charts and manifests, auto-scaling under traffic spikes.',
 			'Grafana, Prometheus and Loki for real-time traffic monitoring and anomaly detection.',
 			'Optimised GitLab CI pipelines for continuous releases.'
 		],
@@ -367,6 +367,6 @@ export const impact = [
 	},
 	{ value: '−60%', label: 'deployment time', source: 'GitLab CI optimisation' },
 	{ value: '10', label: 'payment microservices', source: 'Payment-Finance squad' },
-	{ value: '100%', label: 'unit-test coverage', source: 'on every service I own' },
+	{ value: '3', label: 'apps live in production', source: "Majelis Maqbul Qur'ani" },
 	{ value: 'Top 10', label: 'Google Hackfest', source: 'of 700+ teams' }
 ];

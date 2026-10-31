@@ -8,7 +8,7 @@
 	import ScrollReveal from '$lib/components/ScrollReveal.svelte';
 	import ExperienceTimeline from '$lib/components/ExperienceTimeline.svelte';
 	import BlogCard from '$lib/components/BlogCard.svelte';
-	import { profile } from '$lib/data/profile';
+	import { profile, experienceSince } from '$lib/data/profile';
 
 	let { data } = $props();
 
@@ -21,7 +21,7 @@
 		name: profile.name,
 		jobTitle: profile.title,
 		email: `mailto:${profile.email}`,
-		url: 'https://nanwp.com',
+		url: profile.website,
 		address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
 		alumniOf: 'IPB University',
 		worksFor: { '@type': 'Organization', name: 'Sekolah.mu' },
@@ -62,8 +62,9 @@
 					<p class="eyebrow mb-4">04 / Experience</p>
 					<h2 class="section-title text-white">Production history.</h2>
 					<p class="mt-5 leading-relaxed text-ink-muted">
-						{profile.yearsExperience} years across payments, EdTech, retail and e-commerce. Mostly Go,
-						always tested, always with dashboards. I own what I ship, on-call included.
+						Shipping to production {experienceSince}, across payments, EdTech, retail and
+						e-commerce. Mostly Go, always tested, always with dashboards. I own what I ship, on-call
+						included.
 					</p>
 					<a href={profile.resumeUrl} class="btn-mono mt-6" download>Download full CV (PDF) ↓</a>
 					<div class="panel mt-8 p-5 text-sm">

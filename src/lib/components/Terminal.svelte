@@ -2,7 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { stack } from '$lib/data/stack';
-	import { profile } from '$lib/data/profile';
+	import { profile, experienceSince, linkedinHandle } from '$lib/data/profile';
 
 	type Line = { kind: 'in' | 'out' | 'ok' | 'err'; text: string };
 
@@ -31,7 +31,7 @@
 				help: 'who runs this box',
 				run: () => {
 					print(`${profile.name} — ${profile.title}`);
-					print(`${profile.yearsExperience} yrs · ${profile.location} (${profile.timezone})`);
+					print(`Go backend ${experienceSince} · ${profile.location} (${profile.timezone})`);
 					print(`${profile.availability}: ${profile.relocation.join(' / ')}`, 'ok');
 				}
 			},
@@ -91,7 +91,7 @@
 				run: () => {
 					print('  email     nanwp.dev@gmail.com');
 					print('  github    github.com/nanwp');
-					print('  linkedin  linkedin.com/in/nanwp');
+					print(`  linkedin  linkedin.com/${linkedinHandle}`);
 					print('  tip: `mail` opens your mail client');
 				}
 			},

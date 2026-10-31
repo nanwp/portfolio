@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { profile } from '$lib/data/profile';
+	import { profile, experienceSince } from '$lib/data/profile';
 
 	const facts = [
-		{ k: 'experience', v: `${profile.yearsExperience} yrs · Go backend` },
+		{ k: 'experience', v: `Go backend ${experienceSince}` },
 		{ k: 'currently', v: `${profile.current.role} @ ${profile.current.company}` },
 		{ k: 'based in', v: `Jakarta · ${profile.timezone}` },
 		{ k: 'open to', v: 'Remote · Relocation' }
