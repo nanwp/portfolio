@@ -12,7 +12,7 @@
 
 	let { data } = $props();
 
-	const description = `${profile.summary} ${profile.availability} (${profile.relocation.join(', ')}).`;
+	const description = `${profile.summary} ${profile.availability}.`;
 
 	// Structured data so search results and recruiter tools pick up name, role and links.
 	const jsonLd = JSON.stringify({

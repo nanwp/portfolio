@@ -17,12 +17,7 @@
 				class="mono mb-6 inline-flex max-w-full items-center gap-2.5 rounded-2xl sm:rounded-full border border-emerald-glow/25 bg-emerald-glow/[0.07] py-1.5 pl-3 pr-3.5 text-[11px] text-emerald-300 no-underline transition-colors hover:border-emerald-glow/50 hover:text-emerald-200"
 			>
 				<span class="status-dot shrink-0"></span>
-				<span>
-					Open to remote roles &amp; relocation
-					<span class="whitespace-nowrap text-emerald-300/60"
-						>→ {profile.relocation.join(' · ')}</span
-					>
-				</span>
+				<span>{profile.availability}</span>
 			</a>
 
 			<p

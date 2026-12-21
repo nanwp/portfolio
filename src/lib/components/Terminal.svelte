@@ -32,7 +32,7 @@
 				run: () => {
 					print(`${profile.name} — ${profile.title}`);
 					print(`${profile.yearsExperience} yrs · ${profile.location} (${profile.timezone})`);
-					print(`${profile.availability}: ${profile.relocation.join(' / ')}`, 'ok');
+					print(profile.availability, 'ok');
 				}
 			},
 			stack: {

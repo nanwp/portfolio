@@ -11,7 +11,6 @@ export const profile = {
 	email: 'nanwp.dev@gmail.com',
 	resumeUrl: '/Nanda_Wijaya_Putra_CV.pdf',
 	availability: 'Open to remote roles & relocation',
-	relocation: ['SG', 'JP', 'AU', 'MY', 'UK'],
 	summary:
 		'Senior backend and DevOps engineer who builds payment-critical Go microservices and runs the infrastructure underneath them. Owns 10 payment and billing services (gRPC, NATS, PostgreSQL) handling 10K–15K transactions a month at a nationwide EdTech platform; previously ran AWS and on-prem infrastructure (Proxmox, MikroTik, self-hosted CI/CD) for a 50+ branch pharmacy chain.',
 	links: {

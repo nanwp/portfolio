@@ -55,9 +55,7 @@
 				</p>
 				<div class="mt-3 flex flex-wrap gap-1.5">
 					<span class="badge-accent">Remote</span>
-					{#each profile.relocation as r}
-						<span class="tag">{r}</span>
-					{/each}
+					<span class="tag">Relocation</span>
 				</div>
 			</div>
 
