@@ -27,10 +27,10 @@
 
 <header class="fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4 sm:px-4">
 	<nav
-		class="relative flex w-full max-w-5xl items-center justify-between gap-2 overflow-hidden rounded-xl border border-white/[0.08] py-1.5 pl-4 pr-1.5 backdrop-blur-md transition-colors duration-300 {scrolled ||
+		class="relative flex w-full max-w-5xl items-center justify-between gap-2 overflow-hidden rounded-xl border border-white/[0.08] py-1.5 pl-4 pr-1.5 transition-colors duration-300 {scrolled ||
 		open
-			? 'bg-obsidian/85'
-			: 'bg-obsidian/40'}"
+			? 'bg-obsidian/90'
+			: 'bg-obsidian/60'}"
 		aria-label="Primary"
 	>
 		<a href="/" class="flex min-w-0 items-center gap-2.5 text-ink no-underline hover:text-ink">
@@ -89,7 +89,7 @@
 {#if open}
 	<div
 		id="mobile-menu"
-		class="menu fixed inset-0 z-40 flex flex-col bg-obsidian/95 px-5 pb-8 pt-24 backdrop-blur-lg md:hidden"
+		class="menu fixed inset-0 z-40 flex flex-col bg-obsidian px-5 pb-8 pt-24 md:hidden"
 	>
 		<p class="eyebrow mb-6">Navigate</p>
 		<ul class="flex flex-col">
@@ -156,10 +156,10 @@
 	}
 
 	.menu {
-		animation: menu-in 0.35s ease both;
+		animation: menu-in 0.35s ease backwards;
 	}
 	.menu-item {
-		animation: item-in 0.6s var(--ease-out) both;
+		animation: item-in 0.6s var(--ease-out) backwards;
 		animation-delay: calc(var(--i) * 55ms + 80ms);
 	}
 	@keyframes menu-in {

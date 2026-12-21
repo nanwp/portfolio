@@ -149,7 +149,7 @@
 	bind:this={dialog}
 	onclose={() => (selected = null)}
 	onclick={(e) => e.target === dialog && dialog?.close()}
-	class="sheet m-auto w-[min(100%-2rem,46rem)] max-h-[88vh] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-slate-matte p-0 text-ink backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+	class="sheet m-auto w-[min(100%-2rem,46rem)] max-h-[88vh] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-slate-matte p-0 text-ink backdrop:bg-black/75"
 >
 	{#if selected}
 		<article class="p-5 sm:p-8">

@@ -95,6 +95,11 @@
 
 	{#if mode === 'fallback'}
 		<TopologyFallback />
+		<!-- vignette keeps copy legible; in WebGL mode NetworkScene draws it inside the canvas -->
+		<div
+			class="absolute inset-0"
+			style="background: radial-gradient(ellipse at 70% 40%, transparent 0%, rgba(17,16,14,0.35) 55%, rgba(17,16,14,0.92) 100%);"
+		></div>
 	{:else}
 		<canvas
 			bind:this={canvas}
@@ -104,12 +109,6 @@
 			style="opacity: 0"
 		></canvas>
 	{/if}
-
-	<!-- vignette keeps copy legible over the scene -->
-	<div
-		class="absolute inset-0"
-		style="background: radial-gradient(ellipse at 70% 40%, transparent 0%, rgba(17,16,14,0.35) 55%, rgba(17,16,14,0.92) 100%);"
-	></div>
 
 	{#if mode === 'webgl'}
 		<!-- layer callouts; NetworkScene moves them beside their slabs every frame -->

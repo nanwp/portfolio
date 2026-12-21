@@ -104,7 +104,7 @@
 	<div class="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[14vh]">
 		<button
 			type="button"
-			class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+			class="absolute inset-0 bg-black/70"
 			aria-label="Close command palette"
 			onclick={() => (ui.paletteOpen = false)}
 		></button>

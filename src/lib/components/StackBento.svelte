@@ -101,13 +101,14 @@
 </section>
 
 <style>
+	/* the 3D tilt (and the compositor layer it needs) exists only while hovered */
 	.bento {
-		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 		transition:
 			transform 0.5s var(--ease-out),
 			border-color 0.3s;
 	}
 	.bento:hover {
+		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 		border-color: rgba(237, 230, 217, 0.16);
 		transition:
 			transform 0.12s linear,

@@ -52,15 +52,15 @@
 		font-size: 7.5px;
 		fill: #cbc3b5;
 	}
+	/* idle diagrams don't animate: six always-running SVG animations meant a repaint every frame */
 	.flow {
 		stroke-dasharray: 3 97;
-		opacity: 0.35;
-		animation: flow 2.8s linear infinite;
+		opacity: 0;
 		transition: opacity 0.3s;
 	}
 	.flow.active {
 		opacity: 1;
-		animation-duration: 1.6s;
+		animation: flow 1.6s linear infinite;
 	}
 	@keyframes flow {
 		from {
@@ -71,7 +71,7 @@
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.flow {
+		.flow.active {
 			animation: none;
 			opacity: 0;
 		}

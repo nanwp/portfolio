@@ -182,6 +182,38 @@ interface Packet {
 
 const TRAIL = 3;
 
+/** Full frame rate only while scroll, pointer or hover is driving the scene (and briefly after, so easing settles). */
+const ACTIVE_MS = 1200;
+/** Otherwise the cluster drifts at this rate: plenty for slow motion, a third of the frames of 60fps. */
+const AMBIENT_FPS = 20;
+/** No input for this long: stop drawing. The last frame stays on screen; any input resumes. */
+const SLEEP_AFTER_MS = 8_000;
+/** From the case studies on, cards cover most of a dimmed scene: hold the frame instead of animating it. */
+const HOLD_AT_DIM = 0.5;
+
+/**
+ * Edge vignette that keeps copy legible over the scene, drawn as the last pass of each frame.
+ * It used to be a full-screen CSS layer above the canvas, which the compositor had to re-blend
+ * on every scene frame; inside the canvas it is one cheap triangle pass.
+ * Matches `radial-gradient(ellipse at 70% 40%, transparent, bg/0.35 55%, bg/0.92)` (farthest-corner).
+ */
+const VIGNETTE_FRAG = /* glsl */ `
+	uniform vec2 uRes;
+	uniform vec3 uColor;
+	varying vec2 vUv;
+	void main() {
+		vec2 c = vec2(0.7, 0.6); // 70% 40% from the top-left, in GL's bottom-up uv
+		vec2 p = (vUv - c) * uRes;
+		// CSS farthest-corner ellipse: closest-side aspect, scaled to pass through the farthest corner
+		float k = (min(c.x, 1.0 - c.x) * uRes.x) / (min(c.y, 1.0 - c.y) * uRes.y);
+		vec2 far = vec2(max(c.x, 1.0 - c.x) * uRes.x, max(c.y, 1.0 - c.y) * uRes.y);
+		float ry = sqrt((far.x / k) * (far.x / k) + far.y * far.y);
+		float d = length(vec2(p.x / (k * ry), p.y / ry));
+		float a = d < 0.55 ? mix(0.0, 0.35, d / 0.55) : mix(0.35, 0.92, clamp((d - 0.55) / 0.45, 0.0, 1.0));
+		gl_FragColor = vec4(uColor * a, a); // premultiplied, like the canvas
+	}
+`;
+
 export class NetworkScene {
 	readonly state: SceneState = { ...STAGES.hero };
 
@@ -212,6 +244,13 @@ export class NetworkScene {
 	private pixelRatio = 1;
 	private frameTimes: number[] = [];
 	private lastStateKey = '';
+	private activeUntil = 0;
+	private lastInput = 0;
+	private lastRender = 0;
+	private vignette = new THREE.Scene();
+	private vignetteCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+	private vignetteRes = new THREE.Vector2(1, 1);
+	private dimMat!: THREE.MeshBasicMaterial;
 	private focusIndex: number | null = null;
 	private layerIndex: number | null = null;
 	private labels: HTMLElement[] = [];
@@ -231,15 +270,18 @@ export class NetworkScene {
 		this.reducedMotion = !!opts.reducedMotion;
 		this.quality = opts.quality ?? 'high';
 
+		// The scene is a soft, fogged backdrop: above 1.25x the extra pixels cost far more than they show.
+		this.pixelRatio = Math.min(window.devicePixelRatio, this.quality === 'high' ? 1.25 : 1);
 		this.renderer = new THREE.WebGLRenderer({
 			canvas,
-			antialias: this.quality === 'high',
+			// MSAA only where edges would visibly stair-step (1x); on HiDPI it cost ~20% GPU on an Iris Xe
+			antialias: this.quality === 'high' && this.pixelRatio < 1.25,
 			alpha: true,
-			powerPreference: 'high-performance'
+			// a background decoration should not wake a discrete GPU on dual-GPU laptops
+			powerPreference: 'default'
 		});
 		this.renderer.setClearColor(0x000000, 0);
 		this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-		this.pixelRatio = Math.min(window.devicePixelRatio, this.quality === 'high' ? 1.75 : 1);
 		this.renderer.setPixelRatio(this.pixelRatio);
 
 		const pmrem = new THREE.PMREMGenerator(this.renderer);
@@ -268,6 +310,7 @@ export class NetworkScene {
 		this.buildPackets();
 		this.buildRings();
 		this.buildAmbient();
+		this.buildVignette();
 
 		this.resize();
 		this.applyState(0, 0);
@@ -485,6 +528,44 @@ export class NetworkScene {
 		}
 	}
 
+	private buildVignette() {
+		const geo = new THREE.PlaneGeometry(2, 2);
+		// Section dimming: scales the frame's premultiplied colour and alpha by (1 - dim), which is
+		// what CSS opacity on the canvas did, without a style write and recalc on every frame.
+		this.dimMat = new THREE.MeshBasicMaterial({
+			color: 0x000000,
+			transparent: true,
+			opacity: 0,
+			depthTest: false,
+			depthWrite: false,
+			toneMapped: false,
+			blending: THREE.CustomBlending,
+			blendSrc: THREE.ZeroFactor,
+			blendDst: THREE.OneMinusSrcAlphaFactor,
+			blendSrcAlpha: THREE.ZeroFactor,
+			blendDstAlpha: THREE.OneMinusSrcAlphaFactor
+		});
+		const dim = new THREE.Mesh(geo, this.dimMat);
+		dim.position.z = -0.5; // inside the ortho camera's 0..1 depth range
+		dim.renderOrder = 0;
+		const mat = new THREE.ShaderMaterial({
+			uniforms: { uRes: { value: this.vignetteRes }, uColor: { value: new THREE.Color(0x11100e) } },
+			vertexShader:
+				'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+			fragmentShader: VIGNETTE_FRAG,
+			transparent: true,
+			premultipliedAlpha: true,
+			depthTest: false,
+			depthWrite: false,
+			toneMapped: false
+		});
+		const vig = new THREE.Mesh(geo, mat);
+		vig.renderOrder = 1;
+		this.vignette.add(dim, vig);
+		this.renderer.autoClear = false;
+		this.disposables.push(geo, mat, this.dimMat);
+	}
+
 	private buildAmbient() {
 		const rand = mulberry32(99);
 		const count = this.quality === 'high' ? 600 : 250;
@@ -530,7 +611,8 @@ export class NetworkScene {
 		window.addEventListener('pointermove', this.onPointer, { passive: true });
 		window.addEventListener('resize', this.resize);
 		document.addEventListener('visibilitychange', this.onVisibility);
-		this.loop();
+		this.wake();
+		this.raf = requestAnimationFrame(this.loop);
 	}
 
 	stop() {
@@ -543,11 +625,13 @@ export class NetworkScene {
 	setFocus(i: number | null) {
 		this.focusIndex =
 			i === null ? null : NetworkScene.ANCHORS[i % NetworkScene.ANCHORS.length] % this.nodes.length;
+		this.wake();
 	}
 
 	/** Light up core slab `i` (0 = bottom, matching LAYERS) and dim the rest; null clears. */
 	setLayer(i: number | null) {
 		this.layerIndex = i;
+		this.wake();
 	}
 
 	/** One element per LAYERS entry; positioned each frame beside its slab while the core is exploded. */
@@ -574,7 +658,23 @@ export class NetworkScene {
 			(e.clientX / window.innerWidth) * 2 - 1,
 			(e.clientY / window.innerHeight) * 2 - 1
 		);
+		// Mice move almost constantly; parallax follows at the ambient rate. Moving only keeps the
+		// scene awake, it doesn't buy full-rate frames (scroll and hover do).
+		this.lastInput = performance.now();
 	};
+
+	/** Something is driving the scene: render at full rate for a moment and reset the sleep timer. */
+	private wake(now = performance.now()) {
+		this.lastInput = now;
+		this.activeUntil = now + ACTIVE_MS;
+	}
+
+	private shouldRender(now: number, stateChanged: boolean) {
+		if (this.reducedMotion) return stateChanged;
+		if (now < this.activeUntil) return true;
+		if (this.state.dim >= HOLD_AT_DIM || now - this.lastInput > SLEEP_AFTER_MS) return false;
+		return now - this.lastRender >= 1000 / AMBIENT_FPS - 2;
+	}
 
 	private onVisibility = () => {
 		if (document.hidden) this.stop();
@@ -588,30 +688,36 @@ export class NetworkScene {
 		this.renderer.setSize(this.width, this.height, false);
 		this.camera.aspect = this.width / this.height;
 		this.camera.updateProjectionMatrix();
+		this.vignetteRes.set(this.width, this.height);
 		this.lastStateKey = '';
+		this.wake();
 	};
 
-	private loop = () => {
+	private loop = (now: number) => {
 		if (!this.running) return;
 		this.raf = requestAnimationFrame(this.loop);
-		const dt = Math.min(this.clock.getDelta(), 0.05);
-		const t = this.clock.elapsedTime;
 
-		if (this.reducedMotion) {
-			// Only re-render when scroll changes the state; nothing animates on its own.
-			const key =
-				Object.values(this.state)
-					.map((v) => v.toFixed(3))
-					.join() + `|${this.layerIndex}`;
-			if (key === this.lastStateKey) return;
+		// GSAP scrubs `state` from scroll; any change counts as input.
+		const s = this.state;
+		const key = `${s.camX.toFixed(3)},${s.camY.toFixed(3)},${s.camZ.toFixed(3)},${s.explode.toFixed(3)},${s.telemetry.toFixed(3)},${s.dim.toFixed(3)},${s.shift.toFixed(3)}|${this.layerIndex}|${this.focusIndex}`;
+		const changed = key !== this.lastStateKey;
+		if (changed) {
 			this.lastStateKey = key;
-			this.applyState(0, t);
-		} else {
-			this.applyState(dt, t);
+			if (!this.reducedMotion) this.wake(now);
 		}
+		if (!this.shouldRender(now, changed)) return;
 
+		// getDelta spans skipped frames; the clamp keeps motion continuous after a sleep.
+		const dt = this.reducedMotion ? 0 : Math.min(this.clock.getDelta(), 0.05);
+		this.applyState(dt, this.clock.elapsedTime);
+		this.renderer.clear();
 		this.renderer.render(this.scene, this.camera);
-		this.trackPerformance(dt);
+		this.renderer.render(this.vignette, this.vignetteCam);
+		// the canvas starts hidden (no half-built first frame); reveal it once, not per frame
+		if (!this.lastRender) this.canvas.style.opacity = '1';
+		this.lastRender = now;
+		// only full-rate frames say anything about what the GPU can sustain
+		if (now < this.activeUntil) this.trackPerformance(dt);
 	};
 
 	private applyState(dt: number, t: number) {
@@ -715,7 +821,7 @@ export class NetworkScene {
 		const wide = this.width / this.height > 1.15;
 		const minDim = wide ? 0 : 0.45;
 		const visible = 1 - Math.max(s.dim, minDim);
-		this.canvas.style.opacity = String(visible);
+		this.dimMat.opacity = 1 - visible;
 		this.placeLabels(wide ? THREE.MathUtils.smoothstep(s.explode, 0.55, 0.95) * visible : 0);
 	}
 

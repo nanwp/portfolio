@@ -102,7 +102,7 @@
 	</div>
 
 	<div
-		class="marquee fade-up mono border-y border-white/[0.07] bg-obsidian/60 py-3 text-[12px] text-ink-muted backdrop-blur-sm"
+		class="marquee fade-up mono border-y border-white/[0.07] bg-obsidian/85 py-3 text-[12px] text-ink-muted"
 		style="--i: 9"
 		aria-hidden="true"
 	>

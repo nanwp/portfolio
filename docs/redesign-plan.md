@@ -35,8 +35,11 @@ it calls `sceneRef.current?.setFocus(i)`.
 | three and gsap load through dynamic `import()` after mount, so they stay out of the initial JS (~128 kB gz chunk loaded later)               | `SceneCanvas`                  |
 | Single draw call each for all fibres (merged `LineSegments`), all packets and their trails (`Points` + additive shader), and all status LEDs | `NetworkScene`                 |
 | Shared geometries and materials for nodes; no per-frame allocation in the hot loop except one scratch `Vector3`                              | `NetworkScene`                 |
-| DPR capped at 1.75; drops to 1 automatically if the average frame time is over 22ms                                                          | `trackPerformance`             |
+| DPR capped at 1.25 (MSAA only when rendering at 1x); drops to 1 automatically if full-rate frames average over 22ms                          | `trackPerformance`             |
+| Frames on demand: full rate only while scroll or hover drives the scene, 20fps ambient drift otherwise, asleep after 8s without input        | `NetworkScene.shouldRender`    |
+| From the work stage on (`dim ≥ 0.5`) the last frame is held instead of animated; vignette and dimming are drawn in the canvas, not CSS       | `NetworkScene`                 |
 | Loop pauses on `visibilitychange`; ≤4-core devices get the `low` quality tier (fewer nodes and packets, no MSAA)                             | `NetworkScene` / `SceneCanvas` |
+| No `backdrop-filter` over the scene; entrance animations release their layers; pings, diagram flows and the HUD run only when visible        | `app.css` / components         |
 | Bento tilt writes CSS variables only, with no Svelte re-render on pointer move                                                               | `StackBento`                   |
 
 ## Fallback states

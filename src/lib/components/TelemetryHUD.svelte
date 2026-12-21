@@ -9,6 +9,7 @@
 	let rps = $state(2140);
 	let errRate = $state(0.02);
 	let logs = $state<{ t: string; level: 'INFO' | 'WARN'; msg: string }[]>([]);
+	let hud = $state<HTMLElement>();
 
 	const services = ['payment-svc', 'billing-svc', 'voucher-svc', 'ledger-worker', 'notif-worker'];
 	const messages = [
@@ -73,9 +74,9 @@
 			level: 'INFO',
 			msg: `${services[i % services.length].padEnd(14)} ${messages[i % messages.length]}`
 		}));
-		if (reduced) return;
+		if (reduced || !hud) return;
 
-		const id = setInterval(() => {
+		const tick = () => {
 			const last = latency[latency.length - 1];
 			const spike = Math.random() > 0.93 ? 22 : 0;
 			latency = [
@@ -95,8 +96,18 @@
 						: `${services[Math.floor(Math.random() * services.length)].padEnd(14)} ${messages[Math.floor(Math.random() * messages.length)]}`
 				}
 			];
-		}, 900);
-		return () => clearInterval(id);
+		};
+		// the feed only ticks while it's on screen
+		let id: ReturnType<typeof setInterval> | undefined;
+		const io = new IntersectionObserver(([entry]) => {
+			clearInterval(id);
+			id = entry.isIntersecting ? setInterval(tick, 900) : undefined;
+		});
+		io.observe(hud);
+		return () => {
+			io.disconnect();
+			clearInterval(id);
+		};
 	});
 </script>
 
@@ -134,6 +145,7 @@
 		<ScrollReveal class="mt-6 lg:max-w-xl">
 			<div
 				class="panel edge-light mono overflow-hidden text-[11px]"
+				bind:this={hud}
 				aria-label="Simulated telemetry"
 			>
 				<div class="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">

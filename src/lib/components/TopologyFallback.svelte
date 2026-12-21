@@ -1,6 +1,18 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+
 	// Lightweight SVG stand-in for the WebGL scene on phones, save-data, or no-WebGL.
-	// Packets are CSS dash animations, so they stop under prefers-reduced-motion.
+	// Packets are CSS dash animations, so they stop under prefers-reduced-motion. They also only
+	// run while the hero is on screen: this layer sits behind every section, and an always-moving
+	// full-height background means recompositing the whole page on every frame.
+	let live = $state(true);
+	onMount(() => {
+		const hero = document.getElementById('hero');
+		if (!hero) return void (live = false);
+		const io = new IntersectionObserver(([entry]) => (live = entry.isIntersecting));
+		io.observe(hero);
+		return () => io.disconnect();
+	});
 	const nodes = [
 		{ x: 200, y: 160 },
 		{ x: 90, y: 90 },
@@ -28,6 +40,7 @@
 
 <svg
 	class="absolute right-[-15%] top-[8%] h-[70vh] w-auto opacity-40"
+	class:paused={!live}
 	viewBox="0 0 400 360"
 	fill="none"
 >
@@ -73,7 +86,9 @@
 	.packet {
 		stroke-dasharray: 4 96;
 		animation: travel 3.2s linear infinite;
-		filter: drop-shadow(0 0 3px currentColor);
+	}
+	.paused .packet {
+		animation-play-state: paused;
 	}
 	@keyframes travel {
 		from {

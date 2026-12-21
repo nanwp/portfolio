@@ -42,7 +42,7 @@
 		{#if current}
 			<div
 				class="absolute inset-0 animate-ping bg-signal/40 motion-reduce:hidden"
-				style="animation-duration: 2.4s;"
+				style="animation-duration: 2.4s; animation-iteration-count: 4;"
 			></div>
 		{/if}
 	</div>
