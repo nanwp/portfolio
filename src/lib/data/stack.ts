@@ -34,21 +34,23 @@ export const stack: StackGroup[] = [
 			{ name: 'TypeScript', note: 'APIs, Vue, Next.js' },
 			{ name: 'Elysia / Bun', note: 'edge-fast HTTP' },
 			{ name: 'REST', note: 'access-controlled APIs' },
-			{ name: 'Python', note: 'scripts, data' }
+			{ name: 'Python', note: 'FastAPI, scripts' }
 		]
 	},
 	{
 		id: 'cloud',
 		title: 'Cloud & DevOps',
 		layer: 'L1 · platform',
-		blurb: 'Reproducible infrastructure and pipelines that ship many times a day.',
+		blurb: 'Cloud and on-prem infrastructure, networks and pipelines I run myself.',
 		accent: 'steel',
 		span: 'lg:col-span-2 lg:row-span-2',
 		items: [
 			{ name: 'Docker', note: 'everything ships as an image' },
-			{ name: 'Kubernetes / k3s', note: 'Helm, manifests' },
-			{ name: 'AWS', note: 'ECS · EC2 · RDS · ALB' },
-			{ name: 'CI/CD', note: 'GitLab CI · −60% deploy time' },
+			{ name: 'Kubernetes', note: 'Helm, manifests' },
+			{ name: 'AWS', note: 'ECS · EC2 · RDS · ALB · IAM' },
+			{ name: 'Proxmox VE', note: 'on-prem VMs · R740xd' },
+			{ name: 'MikroTik / VPN', note: 'site-to-site · NetBird' },
+			{ name: 'GitLab CI/CD', note: 'self-hosted CE · −60% lead time' },
 			{ name: 'Nginx / DNS', note: 'edge + routing' }
 		]
 	},

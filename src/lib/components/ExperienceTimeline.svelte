@@ -18,9 +18,10 @@
 	let expanded = $state(false);
 	const previewCount = 3;
 
-	// Numbers are what recruiters scan for: "95%", "5s to 100ms", "10 payment … microservices".
+	// Numbers are what recruiters scan for: "95%", "5s to 100ms", "10 core payment … microservices",
+	// "10,000–15,000 transactions per month", "50+ branches".
 	const METRIC =
-		/(\d+(?:–\d+)?\s?(?:%|ms\b|s\b|days|hours)(?: to \d+(?:–\d+)?\s?(?:ms\b|s\b|hours))?|\b\d+ (?:payment|peer)\b[^,;(]*)/;
+		/(\d+(?:–\d+)?\s?(?:%|ms\b|s\b|days|hours)(?: to \d+(?:–\d+)?\s?(?:ms\b|s\b|hours))?|~?\b\d[\d,]*(?:–[\d,]+)? (?:transactions|transfers) per month|\b\d+ (?:core )?payment\b[^,;(]*|\b\d+\+? (?:branches|developers|engineers)\b)/;
 	const segments = (text: string) => text.split(METRIC);
 </script>
 

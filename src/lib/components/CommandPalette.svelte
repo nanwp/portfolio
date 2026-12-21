@@ -47,8 +47,8 @@
 		{
 			group: 'Links',
 			label: 'LinkedIn',
-			hint: 'in/nanwp',
-			run: open('https://linkedin.com/in/nanwp')
+			hint: 'in/nandawijayaputra',
+			run: open('https://linkedin.com/in/nandawijayaputra')
 		},
 		{ group: 'Links', label: 'Medium', hint: '@nanwp', run: open('https://medium.com/@nanwp') }
 	];

@@ -2,7 +2,7 @@
 	import { profile } from '$lib/data/profile';
 
 	const facts = [
-		{ k: 'experience', v: `${profile.yearsExperience} yrs · Go backend` },
+		{ k: 'experience', v: `${profile.yearsExperience} yrs · Go + DevOps` },
 		{ k: 'currently', v: `${profile.current.role} @ ${profile.current.company}` },
 		{ k: 'based in', v: `Jakarta · ${profile.timezone}` },
 		{ k: 'open to', v: 'Remote · Relocation' }
@@ -18,7 +18,7 @@
 			>
 				<span class="status-dot shrink-0"></span>
 				<span>
-					Open to remote &amp; relocation w/ visa sponsorship
+					Open to remote roles &amp; relocation
 					<span class="whitespace-nowrap text-emerald-300/60"
 						>→ {profile.relocation.join(' · ')}</span
 					>
@@ -29,9 +29,9 @@
 				class="mono mb-7 flex flex-wrap items-center gap-x-2 text-[11px] tracking-[0.16em] text-ink-muted"
 			>
 				<span class="text-cyan-glow/70">[</span>
-				BACKEND <span class="text-ink-faint">•</span> CLOUD INFRASTRUCTURE
+				BACKEND <span class="text-ink-faint">•</span> DEVOPS
 				<span class="text-ink-faint">•</span>
-				DISTRIBUTED SYSTEMS
+				PAYMENTS <span class="text-ink-faint">•</span> OBSERVABILITY
 				<span class="text-cyan-glow/70">]</span>
 			</p>
 
@@ -44,10 +44,12 @@
 			</h1>
 
 			<p class="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-ink-muted">
-				I'm <span class="text-ink">{profile.name}</span>, a backend engineer building
-				<span class="text-ink">Go</span> microservices for
-				<span class="text-ink">payments, billing &amp; high-traffic platforms</span>: gRPC, NATS and
-				Kafka on AWS and Kubernetes, with observability built in from day one.
+				I'm <span class="text-ink">{profile.name}</span>, a
+				<span class="text-ink">senior backend &amp; DevOps engineer</span>. I build payment-critical
+				<span class="text-ink">Go</span> microservices and run the infrastructure underneath them:
+				today <span class="text-ink">10 payment &amp; billing services</span> on gRPC, NATS and
+				PostgreSQL handling <span class="text-ink">10K–15K transactions a month</span>; before that,
+				AWS and on-prem infrastructure for a 50+ branch pharmacy chain.
 			</p>
 
 			<div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">

@@ -31,13 +31,23 @@ export const caseStudies: CaseStudy[] = [
 		org: 'sekolah.mu',
 		period: '2026 — now',
 		summary:
-			'Core payment and billing services for a high-traffic EdTech platform: learning-package checkout, voucher campaigns and billing management.',
+			'Core payment and billing services for a nationwide EdTech platform: learning-package checkout, recurring monthly payments, voucher campaigns, billing, and the native Credit Note flow for transfers and refunds.',
 		metrics: [
 			{ value: '10', label: 'payment & billing services owned' },
-			{ value: '100%', label: 'unit-test coverage' },
-			{ value: '3', label: 'engineers I review MRs for' }
+			{ value: '10K–15K', label: 'transactions per month' },
+			{ value: '~250/mo', label: 'credit-note transfers' }
 		],
-		tags: ['Go', 'gRPC', 'NATS', 'Idempotency', 'PostgreSQL', 'MongoDB', 'Redis', 'Grafana'],
+		tags: [
+			'Go',
+			'gRPC',
+			'NATS',
+			'Idempotency',
+			'Credit Notes',
+			'PostgreSQL',
+			'MongoDB',
+			'Redis',
+			'Grafana'
+		],
 		diagram: {
 			nodes: [
 				{ id: 'client', label: 'checkout', x: 30, y: 80, kind: 'client' },
@@ -59,17 +69,19 @@ export const caseStudies: CaseStudy[] = [
 			]
 		},
 		problem:
-			'Ten services in the Payment-Finance domain had to stay consistent with other squads while integrating several third-party payment gateways — and NATS worker failures were silently delaying transactions.',
+			'Ten services in the Payment-Finance domain process 10K–15K transactions a month and had to stay consistent with other squads while integrating several third-party payment gateways — and NATS worker failures were silently delaying transactions.',
 		approach: [
 			'Idempotent payment handlers, so retries and duplicate events never double-charge or double-apply a voucher.',
-			'Go services on gRPC for synchronous calls and NATS / AsyncQueue for event-driven workflows across squads.',
+			'Go services on gRPC for synchronous calls and NATS for event-driven workflows across squads.',
+			'Native Credit Note flow for student transfers and refunds on the new billing platform, carrying the freelance finance tool forward into the core system.',
 			'Multiple third-party payment gateways integrated; PostgreSQL, MongoDB, Redis and Elasticsearch chosen per access pattern.',
-			'Team-specific Grafana dashboards and alerting around worker throughput and process spikes.'
+			'Custom Grafana dashboards and proactive alerting around worker throughput and process spikes.'
 		],
 		outcome: [
-			'Silent NATS worker failures and process spikes now surface before they reach production users.',
-			'On-call incidents (failed payment-request creation, missing price data, discount-calculation bugs) root-caused via logs, metrics and traces, and fixed with regression tests.',
-			'100% unit-test coverage on owned services; payment-domain knowledge spread through code review for 3 peers.'
+			'Credit Note flow handles ~250 transfers a month, 1,000+ since its July 2026 launch.',
+			'Silent NATS worker failures and process spikes now surface before they reach users.',
+			'On-call incidents (failed payment-request creation, missing price data, discount-calculation bugs) root-caused via logs, metrics and traces, and fixed permanently with regression tests.',
+			'Unit-test coverage maintained across owned services; payment-domain knowledge spread through code review for 3 engineers.'
 		]
 	},
 	{
@@ -141,9 +153,9 @@ export const caseStudies: CaseStudy[] = [
 		metrics: [
 			{ value: '−95%', label: 'transfer time' },
 			{ value: '2–3d → 1–2h', label: 'per student transfer' },
-			{ value: '100%', label: 'unit-test coverage' }
+			{ value: '1-click', label: 'Ops → Finance approvals' }
 		],
-		tags: ['Go', 'Vue.js', 'REST', 'PostgreSQL', 'Access control'],
+		tags: ['Go', 'Vue.js', 'REST', 'PostgreSQL', 'RBAC'],
 		diagram: {
 			nodes: [
 				{ id: 'ops', label: 'Operations', x: 30, y: 50, kind: 'client' },
@@ -162,15 +174,16 @@ export const caseStudies: CaseStudy[] = [
 			]
 		},
 		problem:
-			'Moving a student between branches took 2–3 days of manual cross-checking between Operations and Finance: utilised vs forfeited funds and price adjustments were validated by hand.',
+			'Moving a student between branches took 2–3 days of spreadsheet cross-checking between Operations and Finance: utilised vs forfeited funds and price adjustments were validated by hand.',
 		approach: [
-			'Go REST APIs with strict access control so every financial change is auditable.',
-			'Automated cross-checking and revenue calculation across branches.',
+			'Go REST APIs with role-based access control and automated unit tests so every financial change is auditable.',
+			'Automated multi-branch cross-checking and revenue calculation.',
 			'One Vue.js platform for both departments with one-click approvals.'
 		],
 		outcome: [
 			'Transfer time cut by over 95%, from 2–3 days to 1–2 hours.',
-			'Error-prone manual validation eliminated; 100% unit-test coverage for financial auditability.'
+			'Manual spreadsheet validation eliminated.',
+			'Later carried forward into the native Credit Note flow on the core billing platform.'
 		]
 	},
 	{
@@ -182,7 +195,7 @@ export const caseStudies: CaseStudy[] = [
 			'Rewrote hot paths of a legacy Laravel ERP in Go, eliminating N+1 queries and adding OpenTelemetry tracing end to end.',
 		metrics: [
 			{ value: '5s → 100ms', label: 'API response time' },
-			{ value: '50×', label: 'faster' },
+			{ value: '−98%', label: 'latency' },
 			{ value: 'N+1', label: 'queries eliminated' }
 		],
 		tags: ['Go', 'PostgreSQL', 'OpenTelemetry', 'Docker'],
@@ -205,7 +218,7 @@ export const caseStudies: CaseStudy[] = [
 			'ERP endpoints took around 5 seconds to respond because the ORM issued one query per row (N+1), making the system hard to scale with more outlets.',
 		approach: [
 			'Traced slow endpoints with OpenTelemetry to find the query fan-out.',
-			'Re-implemented the services in Go with hand-written, set-based PostgreSQL queries.',
+			'Re-implemented the services as modular Go microservices with hand-written, set-based PostgreSQL queries.',
 			'Migrated endpoint by endpoint so the legacy app kept serving the rest.'
 		],
 		outcome: [
@@ -269,47 +282,63 @@ export const caseStudies: CaseStudy[] = [
 		]
 	},
 	{
-		id: 'aws-ecommerce',
-		title: 'E-commerce Cloud Platform',
+		id: 'hybrid-infra',
+		title: 'Hybrid Cloud & On-Prem Platform',
 		org: 'Apotek Roxy',
 		period: '2025',
 		summary:
-			'Designed the AWS architecture, Kubernetes deployment workflow and observability stack for a newly launched customer-facing e-commerce platform.',
+			'Ran infrastructure, access and release workflows for 10+ developers shipping 10+ internal apps across a 50+ branch pharmacy chain: AWS for the first e-commerce launch, a colocated Proxmox platform for everything else.',
 		metrics: [
-			{ value: '−60%', label: 'deployment time' },
-			{ value: 'auto', label: 'scaling for spikes' },
-			{ value: 'LGTM', label: 'Loki · Grafana · Prom' }
+			{ value: '50+', label: 'branches served' },
+			{ value: '10+', label: 'VMs on-prem (Proxmox)' },
+			{ value: '−60%', label: 'deployment lead time' }
 		],
-		tags: ['AWS', 'Kubernetes', 'Helm', 'Docker', 'GitLab CI', 'Prometheus'],
+		tags: [
+			'AWS',
+			'Proxmox VE',
+			'MikroTik',
+			'Kubernetes',
+			'Helm',
+			'GitLab CE',
+			'NetBird',
+			'Prometheus',
+			'Loki'
+		],
 		diagram: {
 			nodes: [
-				{ id: 'users', label: 'shoppers', x: 30, y: 80, kind: 'client' },
-				{ id: 'alb', label: 'ALB', x: 110, y: 80, kind: 'infra' },
-				{ id: 'k8s', label: 'k8s services', x: 195, y: 50, kind: 'service' },
-				{ id: 'ecs', label: 'ECS / EC2', x: 195, y: 120, kind: 'service' },
-				{ id: 'rds', label: 'RDS', x: 285, y: 50, kind: 'store' },
-				{ id: 'obs', label: 'Grafana', x: 285, y: 120, kind: 'obs' }
+				{ id: 'devs', label: 'developers', x: 30, y: 45, kind: 'client' },
+				{ id: 'branches', label: '50+ branches', x: 30, y: 125, kind: 'client' },
+				{ id: 'gitlab', label: 'GitLab CE', x: 115, y: 45, kind: 'infra' },
+				{ id: 'vpn', label: 'MikroTik VPN', x: 115, y: 125, kind: 'infra' },
+				{ id: 'pve', label: 'Proxmox VMs', x: 200, y: 85, kind: 'service' },
+				{ id: 'aws', label: 'AWS ECS', x: 200, y: 145, kind: 'service' },
+				{ id: 'obs', label: 'Grafana/Loki', x: 290, y: 55, kind: 'obs' },
+				{ id: 'db', label: 'RDS / DB VMs', x: 290, y: 125, kind: 'store' }
 			],
 			edges: [
-				['users', 'alb'],
-				['alb', 'k8s'],
-				['alb', 'ecs'],
-				['k8s', 'rds'],
-				['ecs', 'rds'],
-				['k8s', 'obs']
+				['devs', 'gitlab'],
+				['gitlab', 'pve'],
+				['gitlab', 'aws'],
+				['branches', 'vpn'],
+				['vpn', 'pve'],
+				['pve', 'obs'],
+				['pve', 'db'],
+				['aws', 'db']
 			]
 		},
 		problem:
-			'A brand-new e-commerce platform needed to be highly available from launch, absorb traffic spikes, and let the team ship features quickly.',
+			'10+ internal applications used across 50+ branches, plus a first customer-facing e-commerce launch, needed reliable hosting, secure access for developers and staff, and a repeatable way to ship.',
 		approach: [
-			'AWS architecture on ECS, EC2, RDS and ALB.',
-			'Microservices deployed with Helm charts and Kubernetes manifests, with auto-scaling for traffic spikes.',
-			'Grafana, Prometheus and Loki for real-time traffic monitoring and anomaly detection.',
-			'Optimised GitLab CI pipelines for continuous releases.'
+			'Highly available AWS architecture (ECS, EC2, RDS, ALB) with hardened IAM policies for the e-commerce platform.',
+			'Colocated Dell PowerEdge R740xd on Proxmox VE: separate application and database VMs per project, mirrored storage with a hot spare, containerised workloads on Docker, Kubernetes and Helm.',
+			'Corporate network on MikroTik CCR1036: routing, site-to-site VPN tunnels, internal DNS, and self-hosted NetBird for developer and staff access.',
+			'Source control and CI/CD moved to self-hosted GitLab CE with a private container registry and shared runners.',
+			'Centralised Prometheus, Grafana and Loki across cloud and on-prem workloads.'
 		],
 		outcome: [
-			'Deployment time reduced by 60%.',
-			'Real-time visibility into traffic and anomalies from day one.'
+			"The company's first customer-facing e-commerce platform launched on AWS.",
+			'Release automation standardised; deployment lead time cut by 60%.',
+			'Monitoring, log aggregation and alerting in one place for cloud and on-prem.'
 		]
 	},
 	{
@@ -365,8 +394,8 @@ export const impact = [
 		source: '2–3 days → 1–2 hours',
 		featured: true
 	},
-	{ value: '−60%', label: 'deployment time', source: 'GitLab CI optimisation' },
-	{ value: '10', label: 'payment microservices', source: 'Payment-Finance squad' },
-	{ value: '100%', label: 'unit-test coverage', source: 'on every service I own' },
+	{ value: '−60%', label: 'deployment lead time', source: 'self-hosted GitLab CE' },
+	{ value: '10K–15K', label: 'transactions / month', source: '10 payment services I own' },
+	{ value: '50+', label: 'branches on my infra', source: 'AWS + Proxmox + MikroTik' },
 	{ value: 'Top 10', label: 'Google Hackfest', source: 'of 700+ teams' }
 ];

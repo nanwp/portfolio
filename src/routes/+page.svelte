@@ -8,7 +8,7 @@
 	import ScrollReveal from '$lib/components/ScrollReveal.svelte';
 	import ExperienceTimeline from '$lib/components/ExperienceTimeline.svelte';
 	import BlogCard from '$lib/components/BlogCard.svelte';
-	import { profile } from '$lib/data/profile';
+	import { profile, community } from '$lib/data/profile';
 
 	let { data } = $props();
 
@@ -25,7 +25,20 @@
 		address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
 		alumniOf: 'IPB University',
 		worksFor: { '@type': 'Organization', name: 'Sekolah.mu' },
-		knowsAbout: ['Go', 'gRPC', 'NATS', 'Kafka', 'Kubernetes', 'AWS', 'OpenTelemetry', 'Payments'],
+		knowsAbout: [
+			'Go',
+			'gRPC',
+			'NATS',
+			'Kafka',
+			'Payments',
+			'DevOps',
+			'Kubernetes',
+			'AWS',
+			'Proxmox VE',
+			'MikroTik',
+			'OpenTelemetry',
+			'Observability'
+		],
 		sameAs: Object.values(profile.links)
 	});
 </script>
@@ -62,8 +75,9 @@
 					<p class="eyebrow mb-4">04 / Experience</p>
 					<h2 class="section-title text-white">Production history.</h2>
 					<p class="mt-5 leading-relaxed text-ink-muted">
-						{profile.yearsExperience} years across payments, EdTech, retail and e-commerce. Mostly Go,
-						always tested, always with dashboards. I own what I ship, on-call included.
+						{profile.yearsExperience} years across payments, EdTech, retail and pharmacy infrastructure.
+						Go services and the infra underneath them, always tested, always with dashboards. I own what
+						I ship, on-call included.
 					</p>
 					<a href={profile.resumeUrl} class="btn-mono mt-6" download>Download full CV (PDF) ↓</a>
 					<div class="panel mt-8 p-5 text-sm">
@@ -80,7 +94,8 @@
 						</p>
 						<div class="mt-4 flex flex-wrap gap-1.5">
 							<span class="badge-accent"
-								>Top 10 of 700+ teams · Hackfest by Google Developer Student Indonesia</span
+								>Top 10 National Finalist of 700+ teams · Hackfest by Google Developer Student Clubs
+								Indonesia</span
 							>
 							<span class="badge-primary">1st · MikroTik Config, Kota Bekasi</span>
 						</div>
@@ -93,6 +108,21 @@
 						<ExperienceTimeline experience={exp} isLast={i === experiences.length - 1} />
 					</ScrollReveal>
 				{/each}
+
+				<ScrollReveal>
+					<div class="mt-4">
+						<p class="eyebrow mb-4">Projects &amp; community</p>
+						<div class="grid gap-3 sm:grid-cols-2">
+							{#each community as c}
+								<div class="panel p-5">
+									<p class="mono text-[10.5px] text-ink-faint">{c.kind}</p>
+									<h3 class="mt-1 font-semibold text-white">{c.title}</h3>
+									<p class="mt-2 text-sm leading-relaxed text-ink-muted">{c.text}</p>
+								</div>
+							{/each}
+						</div>
+					</div>
+				</ScrollReveal>
 			</div>
 		</div>
 	</div>

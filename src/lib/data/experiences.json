@@ -1,16 +1,17 @@
 [
 	{
 		"company": "Sekolah.mu (PT Semesta Integrasi Digital)",
-		"role": "Software Engineer, Backend",
+		"role": "Sr. Software Engineer I",
 		"date": "Jan 2026 – Present",
 		"location": "Jakarta, Indonesia",
 		"context": "Leading Indonesian EdTech platform, nationwide blended-learning programs.",
 		"description": [
-			"Own 10 payment and billing microservices (Go, gRPC) powering learning-package purchases, voucher campaigns, and billing; designed idempotent payment handlers and event-driven workflows (NATS, AsyncQueue) to keep transactions consistent across squads.",
-			"Resolved user-impacting on-call incidents — failed payment-request creation, missing price data, and discount-calculation bugs — isolating root cause through logs, metrics, and traces, then shipping fixes with regression tests.",
-			"Drove observability adoption across the Payment-Finance domain by designing team-specific Grafana dashboards and alerting, surfacing silent NATS worker failures and process spikes before they reached production.",
-			"Integrated multiple third-party payment gateways and operated distributed data stores (PostgreSQL, MongoDB, Redis, Elasticsearch) for secure, high-throughput transaction processing.",
-			"Sustain 100% unit-test coverage on owned services and review merge requests for 3 peer engineers, spreading payment-domain knowledge across the squad."
+			"Own and scale 10 core payment and billing microservices (Go, gRPC) processing 10,000–15,000 transactions per month across learning-package purchases, recurring monthly payments, voucher campaigns, and billing; build idempotent payment handlers and event-driven workflows on NATS to keep transactions consistent across squads.",
+			"Design and own the native Credit Note flow for student transfers and refunds on the new billing platform, now handling ~250 transfers per month (1,000+ since its July 2026 launch); it carries forward the finance tool I first built as a freelancer into the core system.",
+			"Resolve user-impacting on-call incidents (failed payment-request creation, missing price data, discount-calculation bugs) by correlating logs, metrics, and traces to the root cause, and ship permanent fixes backed by regression tests.",
+			"Lead observability adoption across the Payment-Finance domain with custom Grafana dashboards and proactive alerting rules that surface silent NATS worker failures and process spikes before they reach users.",
+			"Integrate multiple third-party payment gateways and operate PostgreSQL, MongoDB, Redis, and Elasticsearch for secure, reliable transaction processing.",
+			"Maintain unit-test coverage across owned services and review merge requests for 3 engineers, spreading payment-domain knowledge across the squad."
 		],
 		"tags": ["Go", "gRPC", "NATS", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Grafana"]
 	},
@@ -19,26 +20,39 @@
 		"role": "Software Engineer (Freelance)",
 		"date": "Sep 2025 – Dec 2025",
 		"location": "Jakarta, Indonesia",
-		"context": "Digitalizing financial logistics for core operations.",
+		"context": "Digitalizing student-transfer finance behind the flexible-location policy.",
 		"description": [
-			"Accelerated the student transfer process by over 95% (2–3 days to 1–2 hours) by leading end-to-end development of a full-stack financial tracking system (Go, Vue.js) supporting the company's flexible-location policy.",
-			"Automated financial cross-checking and revenue calculation, instantly evaluating utilized versus forfeited funds and price adjustments across branches, eliminating error-prone manual validation.",
-			"Engineered Go REST APIs with strict access control and 100% unit-test coverage for financial auditability, unifying Operations and Finance onto one platform with one-click approvals."
+			"Cut student transfer processing time by over 95% (from 2–3 days to 1–2 hours) by leading end-to-end development of a full-stack financial tracking system (Go, Vue.js) that replaced a spreadsheet-based workflow behind the company's flexible-location policy.",
+			"Automated multi-branch financial cross-checking and revenue calculation, instantly evaluating utilized versus forfeited funds and price adjustments across branches without manual spreadsheet validation.",
+			"Built secure Go REST APIs with role-based access control and automated unit tests for financial auditability, unifying Operations and Finance workflows on a single platform with one-click approvals."
 		],
-		"tags": ["Go", "Vue.js", "REST API", "PostgreSQL"]
+		"tags": ["Go", "Vue.js", "REST API", "RBAC", "PostgreSQL"]
 	},
 	{
 		"company": "Apotek Roxy (PT Kreanova Pharmaret)",
-		"role": "DevSecOps Engineer (Freelance)",
+		"role": "DevOps & Infrastructure Engineer (Freelance)",
 		"date": "Jan 2025 – Sep 2025",
 		"location": "Jakarta, Indonesia",
-		"context": "Pharmaceutical retail chain launching its first e-commerce channel.",
+		"context": "Pharmaceutical retail chain with 50+ branches.",
 		"description": [
-			"Designed and implemented a highly available, scalable AWS architecture (ECS, EC2, RDS, ALB) for a new customer-facing e-commerce platform, driving the company's retail digitalization.",
-			"Architected an end-to-end observability stack (Grafana, Prometheus, Loki) for real-time traffic monitoring and anomaly detection on retail transactions.",
-			"Automated microservice deployments with Kubernetes (Helm) and Docker for dynamic auto-scaling under traffic spikes, and cut deployment time 60% via GitLab CI."
+			"Managed infrastructure, access, and release workflows for 10+ developers shipping 10+ internal applications (supply chain, stock movement, employee app, back office) used across 50+ branches.",
+			"Designed and provisioned a highly available AWS architecture (ECS, EC2, RDS, ALB) with hardened IAM policies to launch the company's first customer-facing e-commerce platform.",
+			"Built a colocated on-premise platform (Dell PowerEdge R740xd, Proxmox VE, MikroTik CCR1036) running 10+ VMs with separate application and database VMs per project, mirrored storage with a hot spare, and containerized workloads (Docker, Kubernetes, Helm).",
+			"Migrated source control and CI/CD to a self-hosted GitLab CE instance with a private container registry and shared runners, standardizing release automation and cutting deployment lead time by 60%.",
+			"Administered the corporate network: MikroTik routing, site-to-site VPN tunnels, internal DNS, and a self-hosted NetBird VPN for developer and staff access to internal services.",
+			"Architected a centralized observability stack (Prometheus, Grafana, Loki) for infrastructure and traffic monitoring, log aggregation, and alerting across cloud and on-premise workloads."
 		],
-		"tags": ["AWS", "Kubernetes", "Helm", "Docker", "Grafana", "GitLab CI"]
+		"tags": [
+			"AWS",
+			"Proxmox VE",
+			"MikroTik",
+			"Kubernetes",
+			"Helm",
+			"Docker",
+			"GitLab CE",
+			"NetBird",
+			"Grafana"
+		]
 	},
 	{
 		"company": "PT Busanid Techno Asia",
@@ -47,9 +61,9 @@
 		"location": "Jakarta, Indonesia",
 		"context": "IT consulting firm delivering scalable solutions for Indonesian enterprises.",
 		"description": [
-			"ERP System Migration: Refactored Laravel services into Go and eliminated N+1 query patterns, cutting API response time from 5s to 100ms.",
-			"E-Commerce Platform: Built Go backend services with tuned PostgreSQL queries and instrumented core microservices with OpenTelemetry for distributed tracing.",
-			"Retail Data Synchronization: Built real-time transaction and stock sync across outlets using Apache Kafka, deploying per-outlet microservices with Docker."
+			"ERP System Migration: Refactored legacy Laravel services into modular Go microservices and eliminated N+1 query bottlenecks, cutting API response latency by 98% (from 5s to 100ms).",
+			"E-Commerce Platform: Built high-concurrency Go backend services on tuned PostgreSQL queries and instrumented core microservices with OpenTelemetry for end-to-end distributed tracing.",
+			"Retail Data Synchronization: Engineered real-time transaction and inventory sync across retail outlets using Apache Kafka, deploying per-outlet microservices with Docker."
 		],
 		"tags": ["Go", "Kafka", "Docker", "OpenTelemetry", "PostgreSQL"]
 	}

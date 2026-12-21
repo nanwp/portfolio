@@ -32,7 +32,7 @@
 
 	const socials = [
 		{ label: 'GitHub', href: 'https://github.com/nanwp', handle: '@nanwp' },
-		{ label: 'LinkedIn', href: 'https://linkedin.com/in/nanwp', handle: 'in/nanwp' },
+		{ label: 'LinkedIn', href: profile.links.linkedin, handle: 'in/nandawijayaputra' },
 		{ label: 'Medium', href: 'https://medium.com/@nanwp', handle: '@nanwp' },
 		{ label: 'Email', href: 'mailto:nanwp.dev@gmail.com', handle: 'nanwp.dev@gmail.com' }
 	];
@@ -44,8 +44,8 @@
 			<p class="eyebrow mb-4">06 / Contact</p>
 			<h2 class="section-title text-white">Let's build something that stays up.</h2>
 			<p class="mt-5 max-w-md leading-relaxed text-ink-muted">
-				Looking for backend, platform or cloud infrastructure roles: payments, distributed systems
-				and observability are where I do my best work.
+				Looking for senior backend, DevOps or platform roles: payments, distributed systems,
+				infrastructure and observability are where I do my best work.
 			</p>
 
 			<div class="panel mt-8 max-w-md p-4">

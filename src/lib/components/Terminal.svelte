@@ -91,7 +91,7 @@
 				run: () => {
 					print('  email     nanwp.dev@gmail.com');
 					print('  github    github.com/nanwp');
-					print('  linkedin  linkedin.com/in/nanwp');
+					print('  linkedin  linkedin.com/in/nandawijayaputra');
 					print('  tip: `mail` opens your mail client');
 				}
 			},
