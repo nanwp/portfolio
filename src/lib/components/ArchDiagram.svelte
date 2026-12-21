@@ -4,12 +4,12 @@
 	let { diagram, active = false }: { diagram: CaseStudy['diagram']; active?: boolean } = $props();
 
 	const stroke: Record<DiagramKind, string> = {
-		client: 'rgba(255,255,255,0.28)',
-		service: 'rgba(0,240,255,0.55)',
-		broker: 'rgba(16,185,129,0.6)',
-		store: 'rgba(16,185,129,0.45)',
-		infra: 'rgba(201,204,212,0.35)',
-		obs: 'rgba(250,204,21,0.45)'
+		client: 'rgba(237,230,217,0.28)',
+		service: 'rgba(255,91,31,0.7)',
+		broker: 'rgba(180,196,111,0.65)',
+		store: 'rgba(134,168,162,0.6)',
+		infra: 'rgba(237,230,217,0.4)',
+		obs: 'rgba(242,193,78,0.6)'
 	};
 
 	// node x/y are centres; edges run left → right between node edges
@@ -25,14 +25,14 @@
 		{@const x1 = a.x + W / 2}
 		{@const x2 = b.x - W / 2}
 		{@const d = `M${x1} ${a.y} C ${(x1 + x2) / 2} ${a.y}, ${(x1 + x2) / 2} ${b.y}, ${x2} ${b.y}`}
-		<path {d} fill="none" stroke="rgba(255,255,255,0.1)" />
+		<path {d} fill="none" stroke="rgba(237,230,217,0.1)" />
 		<path
 			{d}
 			class="flow"
 			class:active
 			style="animation-delay: {-i * 0.4}s"
 			fill="none"
-			stroke={i % 2 ? '#10B981' : '#00F0FF'}
+			stroke={i % 2 ? '#B4C46F' : '#FF5B1F'}
 			stroke-width="1.6"
 			stroke-linecap="round"
 			pathLength="100"
@@ -40,7 +40,7 @@
 	{/each}
 	{#each diagram.nodes as n}
 		<g transform="translate({n.x - W / 2} {n.y - H / 2})">
-			<rect width={W} height={H} rx="4" fill="#0e0f13" stroke={stroke[n.kind]} />
+			<rect width={W} height={H} rx="4" fill="#171513" stroke={stroke[n.kind]} />
 			<text x={W / 2} y={H / 2 + 3} text-anchor="middle" class="label">{n.label}</text>
 		</g>
 	{/each}
@@ -50,7 +50,7 @@
 	.label {
 		font-family: var(--font-mono);
 		font-size: 7.5px;
-		fill: #b7bbc6;
+		fill: #cbc3b5;
 	}
 	.flow {
 		stroke-dasharray: 3 97;

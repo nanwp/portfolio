@@ -1,7 +1,8 @@
 <script lang="ts">
 	let {
 		experience,
-		isLast = false
+		isLast = false,
+		current = false
 	}: {
 		experience: {
 			company: string;
@@ -13,6 +14,8 @@
 			tags: string[];
 		};
 		isLast?: boolean;
+		/** the ongoing role gets the live pulse */
+		current?: boolean;
 	} = $props();
 
 	let expanded = $state(false);
@@ -25,24 +28,30 @@
 	const segments = (text: string) => text.split(METRIC);
 </script>
 
-<div class="relative pl-8 pb-8 {isLast ? '' : 'border-l border-white/[0.08]'} ml-3">
-	<!-- Timeline dot -->
+<div
+	class="relative ml-1.5 pb-6 pl-5 sm:ml-3 sm:pb-8 sm:pl-8 {isLast
+		? ''
+		: 'border-l border-white/[0.1]'}"
+>
+	<!-- Timeline marker -->
 	<div
-		class="absolute -left-[7px] top-1 w-3.5 h-3.5 rounded-full bg-cyan-glow border-[3px] border-obsidian z-10"
+		class="absolute -left-[6px] top-6 z-10 h-[11px] w-[11px] rotate-45 border-2 border-obsidian {current
+			? 'bg-signal'
+			: 'bg-ink-faint'}"
 	>
-		{#if !isLast}
+		{#if current}
 			<div
-				class="absolute inset-0 rounded-full bg-cyan-glow/30 animate-ping motion-reduce:hidden"
-				style="animation-duration: 3s;"
+				class="absolute inset-0 animate-ping bg-signal/40 motion-reduce:hidden"
+				style="animation-duration: 2.4s;"
 			></div>
 		{/if}
 	</div>
 
-	<div class="panel p-5 ml-4">
-		<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
+	<div class="panel p-4 transition-colors hover:border-white/[0.14] sm:ml-2 sm:p-5">
+		<div class="mb-3 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
 			<div>
-				<h3 class="text-base font-semibold text-white">{experience.role}</h3>
-				<p class="mono text-xs text-cyan-glow/80 mt-0.5">{experience.company}</p>
+				<h3 class="text-lg font-bold tracking-tight text-ink">{experience.role}</h3>
+				<p class="mono mt-0.5 text-xs text-signal-soft">{experience.company}</p>
 				{#if experience.context}
 					<p class="mt-1 text-xs italic text-ink-faint">{experience.context}</p>
 				{/if}
@@ -57,14 +66,14 @@
 		<ul class="space-y-2 text-sm text-ink-muted leading-relaxed">
 			{#each expanded ? experience.description : experience.description.slice(0, previewCount) as item}
 				<li class="flex gap-2">
-					<span class="text-cyan-glow/50 mt-1.5 shrink-0">
+					<span class="mt-1.5 shrink-0 text-signal/60">
 						<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"
 							><circle cx="4" cy="4" r="3" /></svg
 						>
 					</span>
 					<span>
 						{#each segments(item) as seg, i}
-							{#if i % 2}<strong class="font-medium text-white">{seg}</strong>{:else}{seg}{/if}
+							{#if i % 2}<strong class="font-medium text-ink">{seg}</strong>{:else}{seg}{/if}
 						{/each}
 					</span>
 				</li>
@@ -74,7 +83,7 @@
 		{#if experience.description.length > previewCount}
 			<button
 				onclick={() => (expanded = !expanded)}
-				class="mt-3 text-xs mono text-ink-faint hover:text-white transition-colors cursor-pointer"
+				class="mt-3 text-xs mono text-ink-faint hover:text-ink transition-colors cursor-pointer"
 			>
 				{expanded ? 'Show less' : `Show ${experience.description.length - previewCount} more...`}
 			</button>

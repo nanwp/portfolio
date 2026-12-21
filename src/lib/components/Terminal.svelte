@@ -180,10 +180,10 @@
 	}
 
 	const color: Record<Line['kind'], string> = {
-		in: 'text-white',
+		in: 'text-ink',
 		out: 'text-ink-muted',
-		ok: 'text-emerald-glow',
-		err: 'text-amber-300'
+		ok: 'text-lichen',
+		err: 'text-warn'
 	};
 </script>
 
@@ -199,12 +199,12 @@
 	<div bind:this={screen} class="h-56 overflow-y-auto px-4 py-3" onclick={() => input?.focus()}>
 		{#each lines as l}
 			<p class="whitespace-pre-wrap break-words {color[l.kind]}">
-				{#if l.kind === 'in'}<span class="text-cyan-glow">❯&nbsp;</span>{/if}{l.text}
+				{#if l.kind === 'in'}<span class="text-signal">❯&nbsp;</span>{/if}{l.text}
 			</p>
 		{/each}
 
 		<form onsubmit={submit} class="flex items-center gap-2">
-			<span class="text-cyan-glow">❯</span>
+			<span class="text-signal">❯</span>
 			<input
 				bind:this={input}
 				bind:value
@@ -216,7 +216,7 @@
 				autocapitalize="off"
 				spellcheck="false"
 				placeholder={lines.length < 2 ? 'try: ping nanwp.com' : ''}
-				class="w-full border-0 bg-transparent p-0 text-[12px] text-white placeholder:text-ink-faint focus:ring-0 focus-visible:outline-none"
+				class="w-full border-0 bg-transparent p-0 text-[12px] text-ink placeholder:text-ink-faint focus:ring-0 focus-visible:outline-none"
 			/>
 		</form>
 	</div>

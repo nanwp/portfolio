@@ -5,60 +5,66 @@
 /* The site is dark-only; `dark` is set on <html> so existing `dark:` utilities still apply. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Palette: warm graphite + signal orange. Deliberately not the neon-cyan-on-black look.
+ * Every colour in the app (CSS, SVG, the Three.js scene) derives from these tokens;
+ * NetworkScene.ts mirrors them as THREE.Color constants.
+ */
 @theme {
-	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-display: 'Archivo', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-	--color-obsidian: #070709;
-	--color-slate-matte: #111116;
-	--color-steel: #1a1b22;
-	--color-cyan-glow: #00f0ff;
-	--color-emerald-glow: #10b981;
-	--color-ink: #e7e9ee;
-	--color-ink-muted: #8b909c;
-	--color-ink-faint: #7a808c;
+	--color-obsidian: #11100e;
+	--color-slate-matte: #1a1816;
+	--color-steel: #24211d;
+	--color-ink: #ede6d9;
+	--color-ink-muted: #a39b8d;
+	--color-ink-faint: #857e72;
+
+	--color-signal: #ff5b1f;
+	--color-signal-soft: #ff9466;
+	--color-lichen: #b4c46f;
+	--color-lichen-soft: #d3dda3;
+	--color-patina: #86a8a2;
+	--color-warn: #f2c14e;
 }
 
-/* ── Theme tokens ── */
 :root {
 	color-scheme: dark;
-	--bg: #070709;
-	--panel: #111116;
-	--line: rgba(255, 255, 255, 0.08);
-	--line-strong: rgba(255, 255, 255, 0.14);
-	--cyan: #00f0ff;
-	--emerald: #10b981;
-	--ink: #e7e9ee;
-	--ink-muted: #8b909c;
+	--bg: #11100e;
+	--panel: #1a1816;
+	--line: rgba(237, 230, 217, 0.08);
+	--line-strong: rgba(237, 230, 217, 0.16);
+	--signal: #ff5b1f;
+	--lichen: #b4c46f;
+	--ink: #ede6d9;
+	--ink-muted: #a39b8d;
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
 	/* kept for blog pages that still reference them */
-	--color-surface: #070709;
-	--color-surface-alt: #111116;
+	--color-surface: #11100e;
+	--color-surface-alt: #1a1816;
 }
 
 html {
 	scroll-behavior: smooth;
 	background: var(--bg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
+	-webkit-tap-highlight-color: transparent;
 }
 
 body {
 	font-family: var(--font-sans);
-	font-feature-settings: 'cv11', 'ss01', 'ss03';
 	/* transparent so the fixed -z-10 scene canvas shows through; <html> carries the colour */
 	background: transparent;
 	color: var(--ink);
 	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
 }
 
 ::selection {
-	background: rgba(0, 240, 255, 0.25);
-	color: #fff;
+	background: var(--signal);
+	color: #11100e;
 }
 
 .container {
@@ -68,49 +74,48 @@ body {
 /* In the base layer so utility classes (button colours, nav links) win over it */
 @layer base {
 	a {
-		@apply text-cyan-300 underline-offset-4 transition-colors duration-200 hover:text-white;
+		@apply text-signal-soft underline-offset-4 transition-colors duration-200 hover:text-ink;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
 	}
 
 	:focus-visible {
-		outline: 1px solid var(--cyan);
+		outline: 2px solid var(--signal);
 		outline-offset: 3px;
-		border-radius: 6px;
+		border-radius: 4px;
 	}
 }
 
 /* ── Backgrounds ── */
 .dot-grid {
-	background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-	background-size: 22px 22px;
-}
-
-.line-grid {
-	background-image:
-		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-	background-size: 64px 64px;
+	background-image: radial-gradient(rgba(237, 230, 217, 0.08) 1px, transparent 1px);
+	background-size: 24px 24px;
 }
 
 .fade-mask-b {
 	mask-image: linear-gradient(to bottom, #000 40%, transparent);
 }
 
-/* ── Panels ── */
-@utility panel {
-	border-radius: 1rem;
-	border: 1px solid var(--line);
-	background: rgba(17, 17, 22, 0.6);
-	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
-	box-shadow:
-		inset 0 1px 0 rgba(255, 255, 255, 0.04),
-		0 20px 40px -20px rgba(0, 0, 0, 0.6);
+/* Film grain: a tiny tiled SVG noise, painted once on the fixed background layer. */
+.grain {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	opacity: 0.07;
 }
 
-.panel-solid {
-	border-radius: 1rem;
+/* ── Panels ── */
+@utility panel {
+	border-radius: 0.875rem;
 	border: 1px solid var(--line);
-	background: var(--panel);
+	background: rgba(26, 24, 22, 0.72);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	box-shadow:
+		inset 0 1px 0 rgba(237, 230, 217, 0.04),
+		0 24px 48px -28px rgba(0, 0, 0, 0.7);
 }
 
 /* Hairline that catches light along the top edge */
@@ -120,76 +125,136 @@ body {
 .edge-light::before {
 	content: '';
 	position: absolute;
-	inset: 0 12% auto;
+	inset: 0 14% auto;
 	height: 1px;
-	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+	background: linear-gradient(90deg, transparent, rgba(255, 148, 102, 0.45), transparent);
 	pointer-events: none;
 }
 
-/* Blog pages still use these names */
-.glass-card {
-	@apply panel;
+/* Instrument-panel corner brackets */
+.ticks {
+	position: relative;
+	--tick: rgba(237, 230, 217, 0.35);
+	background-image:
+		linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
+		linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
+		linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
+		linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick));
+	background-repeat: no-repeat;
+	background-size:
+		10px 1px,
+		1px 10px,
+		10px 1px,
+		1px 10px,
+		10px 1px,
+		1px 10px,
+		10px 1px,
+		1px 10px;
+	background-position:
+		0 0,
+		0 0,
+		100% 0,
+		100% 0,
+		0 100%,
+		0 100%,
+		100% 100%,
+		100% 100%;
 }
+
+/* Pointer-following light for cards; JS writes --mx/--my (see lib/actions/spotlight.ts). */
+.spotlight {
+	position: relative;
+	isolation: isolate;
+}
+.spotlight::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.35s;
+	background: radial-gradient(
+		380px circle at var(--mx, 50%) var(--my, 50%),
+		var(--glow, rgba(255, 91, 31, 0.12)),
+		transparent 65%
+	);
+}
+.spotlight:hover::after {
+	opacity: 1;
+}
+
 .glass-card-hover {
 	@apply panel;
 	transition:
 		border-color 0.3s,
-		transform 0.3s,
-		background 0.3s;
+		transform 0.4s var(--ease-out);
 }
 .glass-card-hover:hover {
-	border-color: var(--line-strong);
-	background: rgba(23, 23, 30, 0.75);
-	transform: translateY(-2px);
+	border-color: rgba(255, 91, 31, 0.35);
+	transform: translateY(-3px);
 }
 
 /* ── Type helpers ── */
 .mono {
 	font-family: var(--font-mono);
-	font-feature-settings: 'zero', 'ss01';
 }
 
-.eyebrow {
-	font-family: var(--font-mono);
-	font-size: 0.6875rem;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: var(--ink-muted);
-}
+/* in the components layer so utilities (sizes, colours, font-stretch) can override them */
+@layer components {
+	.display {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-stretch: 100%;
+		letter-spacing: -0.025em;
+		line-height: 0.94;
+	}
+	@media (min-width: 640px) {
+		.display {
+			font-stretch: 112%;
+		}
+	}
 
-.metal-text {
-	background: linear-gradient(180deg, #ffffff 0%, #c9ccd4 55%, #7d828e 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
-}
+	.eyebrow {
+		display: flex;
+		width: fit-content;
+		align-items: center;
+		gap: 0.625rem;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--ink-muted);
+	}
+	/* the short signal bar before every section label; grows in when its section reveals */
+	.eyebrow::before {
+		content: '';
+		width: 1.5rem;
+		height: 2px;
+		background: var(--signal);
+		transform-origin: left;
+	}
+	.js .reveal .eyebrow::before {
+		transform: scaleX(0);
+		transition: transform 0.8s var(--ease-out) 0.25s;
+	}
+	.js .reveal.visible .eyebrow::before {
+		transform: none;
+	}
+	.eyebrow.plain::before {
+		display: none;
+	}
 
-/* Last word of the hero headline: metal fading into the brand cyan instead of grey. */
-.hero-accent {
-	background: linear-gradient(90deg, #c9ccd4 0%, #00f0ff 75%, #10b981 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
-}
-
-.gradient-text {
-	background: linear-gradient(90deg, #e7e9ee, #00f0ff 60%, #10b981);
-	-webkit-background-clip: text;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
-}
-
-.section-title {
-	font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-	font-weight: 700;
-	letter-spacing: -0.035em;
-	line-height: 1.1;
-}
-
-.section-subtitle {
-	color: var(--ink-muted);
-	font-size: 1.0625rem;
-	margin-bottom: 2rem;
+	.section-title {
+		font-family: var(--font-display);
+		font-size: clamp(1.9rem, 4.2vw, 3rem);
+		font-weight: 800;
+		font-stretch: 108%;
+		letter-spacing: -0.025em;
+		line-height: 1.02;
+		color: var(--ink);
+	}
 }
 
 /* ── Tags & badges ── */
@@ -197,12 +262,12 @@ body {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
-	border-radius: 6px;
+	border-radius: 4px;
 	padding: 0.2rem 0.5rem;
 	font-family: var(--font-mono);
 	font-size: 0.6875rem;
-	color: #b7bbc6;
-	background: rgba(255, 255, 255, 0.035);
+	color: #c9c1b3;
+	background: rgba(237, 230, 217, 0.04);
 	border: 1px solid var(--line);
 }
 
@@ -212,45 +277,60 @@ body {
 }
 .badge-primary {
 	@apply tag;
-	color: #7cf6ff;
-	border-color: rgba(0, 240, 255, 0.2);
-	background: rgba(0, 240, 255, 0.06);
+	color: var(--color-signal-soft);
+	border-color: rgba(255, 91, 31, 0.3);
+	background: rgba(255, 91, 31, 0.08);
 }
 .badge-accent {
 	@apply tag;
-	color: #6ee7b7;
-	border-color: rgba(16, 185, 129, 0.25);
-	background: rgba(16, 185, 129, 0.07);
+	color: var(--color-lichen-soft);
+	border-color: rgba(180, 196, 111, 0.3);
+	background: rgba(180, 196, 111, 0.08);
 }
 
 /* ── Buttons ── */
-@utility btn-glow {
+@utility btn-signal {
 	position: relative;
+	isolation: isolate;
+	overflow: hidden;
 	display: inline-flex;
 	align-items: center;
-	gap: 0.5rem;
-	height: 2.75rem;
+	gap: 0.6rem;
+	min-height: 2.875rem;
 	padding: 0 1.25rem;
-	border-radius: 0.75rem;
+	border-radius: 0.5rem;
 	font-weight: 600;
 	font-size: 0.9375rem;
-	color: #04161a;
-	background: linear-gradient(180deg, #5ff8ff, #00d4e6);
-	box-shadow:
-		0 0 0 1px rgba(0, 240, 255, 0.5),
-		0 8px 30px -6px rgba(0, 240, 255, 0.55),
-		inset 0 1px 0 rgba(255, 255, 255, 0.6);
+	color: #160c07;
+	background: var(--signal);
+	box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
 	text-decoration: none;
-	transition:
-		box-shadow 0.25s,
-		transform 0.25s;
+	transition: transform 0.3s var(--ease-out);
+	/* bone fill sweeps up from the bottom on hover */
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--ink);
+		transform: translateY(101%);
+		transition: transform 0.45s var(--ease-out);
+	}
+	& svg {
+		transition: transform 0.35s var(--ease-out);
+	}
 	&:hover {
-		color: #04161a;
+		color: #160c07;
 		transform: translateY(-1px);
-		box-shadow:
-			0 0 0 1px rgba(0, 240, 255, 0.7),
-			0 12px 40px -6px rgba(0, 240, 255, 0.75),
-			inset 0 1px 0 rgba(255, 255, 255, 0.6);
+	}
+	&:hover::before {
+		transform: none;
+	}
+	&:hover svg {
+		transform: translateY(2px);
+	}
+	&:active {
+		transform: translateY(1px);
 	}
 }
 
@@ -258,31 +338,26 @@ body {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
-	height: 2.75rem;
+	min-height: 2.875rem;
 	padding: 0 1.125rem;
-	border-radius: 0.75rem;
+	border-radius: 0.5rem;
 	font-family: var(--font-mono);
 	font-size: 0.8125rem;
 	color: var(--ink);
 	border: 1px solid var(--line-strong);
-	background: rgba(255, 255, 255, 0.02);
+	background: rgba(237, 230, 217, 0.02);
 	text-decoration: none;
 	transition:
 		border-color 0.2s,
-		background 0.2s;
+		background 0.2s,
+		color 0.2s;
 	&:hover {
-		color: #fff;
-		border-color: rgba(255, 255, 255, 0.28);
-		background: rgba(255, 255, 255, 0.05);
+		color: var(--ink);
+		border-color: rgba(255, 91, 31, 0.55);
+		background: rgba(255, 91, 31, 0.06);
 	}
 }
 
-.btn-primary {
-	@apply btn-glow;
-}
-.btn-outline {
-	@apply btn-mono;
-}
 .btn-ghost {
 	display: inline-flex;
 	align-items: center;
@@ -297,17 +372,17 @@ body {
 		background 0.2s;
 }
 .btn-ghost:hover {
-	color: #fff;
-	background: rgba(255, 255, 255, 0.05);
+	color: var(--ink);
+	background: rgba(237, 230, 217, 0.05);
 }
 
 kbd {
 	font-family: var(--font-mono);
 	font-size: 0.6875rem;
 	padding: 0.05rem 0.375rem;
-	border-radius: 5px;
+	border-radius: 4px;
 	border: 1px solid var(--line-strong);
-	background: rgba(255, 255, 255, 0.04);
+	background: rgba(237, 230, 217, 0.04);
 	color: var(--ink-muted);
 }
 
@@ -317,15 +392,15 @@ kbd {
 	width: 7px;
 	height: 7px;
 	border-radius: 9999px;
-	background: var(--emerald);
-	box-shadow: 0 0 10px var(--emerald);
+	background: var(--lichen);
+	box-shadow: 0 0 8px rgba(180, 196, 111, 0.7);
 }
 .status-dot::after {
 	content: '';
 	position: absolute;
 	inset: -4px;
 	border-radius: 9999px;
-	border: 1px solid var(--emerald);
+	border: 1px solid var(--lichen);
 	animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 @keyframes status-ping {
@@ -340,26 +415,167 @@ kbd {
 	}
 }
 
-/* ── Scroll reveal ── */
-/* Hidden only once JS is known to run (app.html adds .js), so content never stays invisible without it. */
+/* ── Motion ── */
+
+/* Page-load entrance: lines rise out of a clipping mask, one after another (--i = order). */
+.rise-line {
+	display: block;
+	overflow: hidden;
+	padding-bottom: 0.08em;
+	margin-bottom: -0.08em;
+}
+.rise-line > span {
+	display: inline-block;
+	animation: rise 1s var(--ease-out) both;
+	animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+.fade-up {
+	animation: fade-up 0.9s var(--ease-out) both;
+	animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+@keyframes rise {
+	from {
+		transform: translateY(105%);
+	}
+}
+@keyframes fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+}
+
+/* Hand-drawn marker under a word, drawn after the headline lands. */
+.marker {
+	position: relative;
+	color: var(--signal);
+	white-space: nowrap;
+}
+.marker::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0.08em;
+	bottom: 0.04em;
+	height: 0.07em;
+	background: currentColor;
+	transform-origin: left;
+	animation: draw 0.9s var(--ease-out) both;
+	animation-delay: 0.85s;
+}
+@keyframes draw {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+/* Infinite ticker; the track holds the item list twice so -50% loops seamlessly. */
+.marquee {
+	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+	display: flex;
+	width: max-content;
+	animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track {
+	animation-play-state: paused;
+}
+@keyframes marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* Scroll reveal. Hidden only once JS is known to run (app.html adds .js), so content never stays invisible without it. */
 .js .reveal {
 	opacity: 0;
-	transform: translateY(20px);
+	transform: translateY(28px);
 	transition:
-		opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-		transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+		opacity 0.9s var(--ease-out),
+		transform 0.9s var(--ease-out);
+	transition-delay: var(--delay, 0ms);
 }
 .js .reveal.visible {
 	opacity: 1;
 	transform: none;
 }
 
+/* Reading-progress hairline under the navbar (scroll-driven; static where unsupported). */
+@supports (animation-timeline: scroll()) {
+	.scroll-progress {
+		transform-origin: left;
+		animation: progress linear both;
+		animation-timeline: scroll(root);
+	}
+}
+@supports not (animation-timeline: scroll()) {
+	.scroll-progress {
+		display: none;
+	}
+}
+@keyframes progress {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+/* Dialog: centred modal on desktop, bottom sheet on phones. */
+.sheet[open] {
+	animation: sheet-in 0.5s var(--ease-out);
+}
+/* the dialog itself receives focus on open; its controls keep their own rings */
+.sheet:focus-visible {
+	outline: none;
+}
+.sheet[open]::backdrop {
+	animation: fade 0.4s ease;
+}
+@keyframes sheet-in {
+	from {
+		opacity: 0;
+		transform: translateY(24px) scale(0.98);
+	}
+}
+@media (max-width: 639px) {
+	.sheet {
+		margin: auto 0 0;
+		width: 100%;
+		max-width: 100%;
+		max-height: 88svh;
+		border-radius: 1.25rem 1.25rem 0 0;
+		border-bottom: 0;
+	}
+	.sheet[open] {
+		animation: sheet-up 0.55s var(--ease-out);
+	}
+}
+@keyframes sheet-up {
+	from {
+		transform: translateY(100%);
+	}
+}
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 	.js .reveal {
 		opacity: 1;
 		transform: none;
 		transition: none;
 	}
+	.rise-line > span,
+	.fade-up,
+	.marker::after,
+	.sheet[open],
+	.sheet[open]::backdrop,
+	.marquee-track,
 	.status-dot::after {
 		animation: none;
 	}
@@ -368,14 +584,14 @@ kbd {
 /* ── Blog prose ── */
 .prose-custom {
 	@apply prose prose-lg prose-invert max-w-none
-         prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-white
-         prose-p:text-[#b7bbc6] prose-p:leading-relaxed
-         prose-a:text-cyan-300 prose-a:no-underline hover:prose-a:underline
-         prose-strong:text-white
-         prose-code:text-cyan-200 prose-code:bg-white/5 prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono
-         prose-pre:bg-[#0c0c10] prose-pre:border prose-pre:border-white/10
-         prose-blockquote:border-cyan-400/60 prose-blockquote:text-[#8b909c]
-         prose-li:text-[#b7bbc6];
+         prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-ink
+         prose-p:text-[#cbc3b5] prose-p:leading-relaxed
+         prose-a:text-signal-soft prose-a:no-underline hover:prose-a:underline
+         prose-strong:text-ink
+         prose-code:text-signal-soft prose-code:bg-white/5 prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono
+         prose-pre:bg-[#171513] prose-pre:border prose-pre:border-white/10
+         prose-blockquote:border-signal/60 prose-blockquote:text-ink-muted
+         prose-li:text-[#cbc3b5];
 }
 
 /* ── Scrollbar ── */
@@ -386,9 +602,9 @@ kbd {
 	background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-	background: rgba(255, 255, 255, 0.1);
+	background: rgba(237, 230, 217, 0.12);
 	border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-	background: rgba(255, 255, 255, 0.2);
+	background: rgba(255, 91, 31, 0.5);
 }

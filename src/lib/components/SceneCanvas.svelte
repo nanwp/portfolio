@@ -91,6 +91,7 @@
 
 <div class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
 	<div class="dot-grid fade-mask-b absolute inset-0 opacity-60"></div>
+	<div class="grain absolute inset-0"></div>
 
 	{#if mode === 'fallback'}
 		<TopologyFallback />
@@ -107,7 +108,7 @@
 	<!-- vignette keeps copy legible over the scene -->
 	<div
 		class="absolute inset-0"
-		style="background: radial-gradient(ellipse at 70% 40%, transparent 0%, rgba(7,7,9,0.35) 55%, rgba(7,7,9,0.9) 100%);"
+		style="background: radial-gradient(ellipse at 70% 40%, transparent 0%, rgba(17,16,14,0.35) 55%, rgba(17,16,14,0.92) 100%);"
 	></div>
 
 	{#if mode === 'webgl'}
@@ -142,17 +143,16 @@
 	.layer-tick {
 		width: 1.75rem;
 		height: 1px;
-		background: rgba(255, 255, 255, 0.25);
+		background: rgba(237, 230, 217, 0.25);
 		transition:
 			background 0.25s,
 			width 0.25s;
 	}
 	.layer-label:global([data-active='true']) {
-		color: var(--cyan);
+		color: var(--signal);
 	}
 	.layer-label:global([data-active='true']) .layer-tick {
 		width: 2.75rem;
-		background: var(--cyan);
-		box-shadow: 0 0 8px var(--cyan);
+		background: var(--signal);
 	}
 </style>

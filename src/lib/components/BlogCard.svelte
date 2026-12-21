@@ -25,18 +25,18 @@
 			class="dot-grid relative flex h-28 items-center justify-center border-b border-white/[0.06] px-5"
 		>
 			<span
-				class="mono absolute right-4 top-3 text-[10px] text-ink-faint transition-colors group-hover:text-cyan-glow"
+				class="mono absolute right-4 top-3 text-[10px] text-ink-faint transition-colors group-hover:text-signal"
 				>cat ↗</span
 			>
 			<div class="mono flex items-center text-[10.5px]">
 				{#each blog.tags.slice(0, 3) as tag, i}
 					{#if i > 0}
-						<span class="h-px w-5 bg-white/15 transition-colors group-hover:bg-cyan-glow/50 sm:w-7"
+						<span class="h-px w-5 bg-white/15 transition-colors group-hover:bg-signal/50 sm:w-7"
 						></span>
 					{/if}
 					<span
 						class="rounded-md border bg-black/40 px-2 py-1 transition-colors {i === 0
-							? 'border-cyan-glow/40 text-cyan-glow'
+							? 'border-signal/40 text-signal'
 							: 'border-white/15 text-ink-muted group-hover:border-white/25'}">{tag}</span
 					>
 				{/each}
@@ -52,7 +52,7 @@
 				<span>{readingTime(blog.content)} min read</span>
 			</div>
 			<h3
-				class="text-lg font-semibold leading-snug tracking-tight text-white transition-colors group-hover:text-cyan-glow"
+				class="text-lg font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-signal"
 			>
 				{blog.title}
 			</h3>

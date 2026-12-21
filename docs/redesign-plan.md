@@ -1,6 +1,8 @@
 # nanwp.com redesign: implementation plan
 
-Dark industrial look (obsidian `#070709`, matte slate `#111116`, cyan `#00F0FF` and emerald `#10B981` accents).
+Warm industrial look: graphite `#11100E`, panel `#1A1816`, bone text `#EDE6D9`, signal orange `#FF5B1F` as the
+primary accent, lichen `#B4C46F` for healthy/OK states and patina `#86A8A2` for data stores. Type is Archivo
+(display), IBM Plex Sans and IBM Plex Mono. Tokens live in `app.css` `@theme`; `NetworkScene.ts` mirrors them.
 Built on the existing **SvelteKit 5 + Tailwind 4** app, with **Three.js** and **GSAP ScrollTrigger**. Staying on
 SvelteKit kept the blog, markdown loader and `adapter-node` deploy unchanged. The scene is written in plain Three.js
 with no framework bindings, so it could be moved to TresJS or R3F later.
@@ -56,4 +58,4 @@ the HUD stream are visibly labelled as simulated. Keep it that way: if you add a
 2. **Projects stage:** give each case study its own camera keyframe (sub-stages inside `work`) for a true sideways pan per card.
 3. **Postprocessing:** a subtle `UnrealBloomPass` on the packets, enabled only on the `high` tier.
 4. **OG image:** a static render of the hero scene for social cards.
-5. **Lighthouse pass:** check LCP (the hero `h1`) and CLS (fonts: consider self-hosting Inter and JetBrains Mono).
+5. **Lighthouse pass:** check LCP (the hero `h1`) and CLS (fonts: consider self-hosting Archivo and IBM Plex).

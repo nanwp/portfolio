@@ -44,27 +44,24 @@
 </svelte:head>
 
 <section class="relative overflow-hidden">
-	<div
-		class="absolute inset-0 bg-gradient-to-b from-violet-500/10 via-transparent to-transparent dark:from-violet-500/[0.05] pointer-events-none"
-	></div>
-
-	<div class="container mx-auto px-6 pt-20 pb-12 relative">
+	<div class="container relative mx-auto px-5 pb-16 pt-32 sm:px-6 sm:pt-36">
 		<ScrollReveal>
-			<div class="text-center mb-12">
-				<h1 class="text-4xl md:text-5xl font-black tracking-tight mb-4">
-					<span class="gradient-text">Blog</span>
+			<div class="mb-12 max-w-2xl">
+				<p class="eyebrow mb-5">/blog</p>
+				<h1 class="display text-[clamp(2.75rem,9vw,5.5rem)] text-ink">
+					Notes from <span class="marker">production.</span>
 				</h1>
-				<p class="text-slate-600 dark:text-gray-400 text-lg max-w-xl mx-auto">
+				<p class="mt-5 text-lg text-ink-muted">
 					Thoughts, tutorials, and lessons learned from building production systems.
 				</p>
 			</div>
 		</ScrollReveal>
 
 		<ScrollReveal>
-			<div class="max-w-2xl mx-auto mb-10">
+			<div class="mb-6 max-w-2xl">
 				<div class="relative">
 					<svg
-						class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-gray-500"
+						class="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint"
 						fill="none"
 						viewBox="0 0 24 24"
 						stroke="currentColor"
@@ -80,24 +77,20 @@
 						type="text"
 						placeholder="Search articles..."
 						bind:value={search}
-						class="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-slate-200
-						       text-slate-900 placeholder:text-slate-400 text-sm
-						       dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-gray-200 dark:placeholder:text-gray-600
-						       focus:outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-500/20
-						       dark:focus:border-indigo-500/40 transition-all duration-200"
+						class="mono w-full rounded-lg border border-white/[0.1] bg-white/[0.03] py-3 pl-11 pr-4 text-sm text-ink transition-colors placeholder:text-ink-faint focus:border-signal/60 focus:outline-none focus:ring-0"
 					/>
 				</div>
 			</div>
 		</ScrollReveal>
 
 		<ScrollReveal>
-			<div class="flex flex-wrap justify-center gap-2 mb-12">
+			<div class="mb-12 flex flex-wrap gap-2">
 				<button
 					type="button"
 					onclick={() => setTag('')}
-					class="badge cursor-pointer transition-all duration-200 {!activeTag
-						? 'bg-indigo-100 text-indigo-800 ring-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:ring-indigo-400/30'
-						: 'hover:bg-slate-100 dark:hover:bg-white/10'}"
+					class="badge min-h-8 cursor-pointer px-3 transition-colors {!activeTag
+						? 'border-signal/50 bg-signal/10 text-signal-soft'
+						: 'hover:border-white/20 hover:text-ink'}"
 				>
 					All
 				</button>
@@ -105,9 +98,9 @@
 					<button
 						type="button"
 						onclick={() => toggleTag(tag)}
-						class="badge cursor-pointer transition-all duration-200 {activeTag === tag
-							? 'bg-indigo-100 text-indigo-800 ring-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:ring-indigo-400/30'
-							: 'hover:bg-slate-100 dark:hover:bg-white/10'}"
+						class="badge min-h-8 cursor-pointer px-3 transition-colors {activeTag === tag
+							? 'border-signal/50 bg-signal/10 text-signal-soft'
+							: 'hover:border-white/20 hover:text-ink'}"
 					>
 						{tag}
 					</button>
@@ -117,7 +110,7 @@
 
 		{#if filtered.length === 0}
 			<div class="text-center py-20">
-				<p class="text-slate-600 dark:text-gray-500 text-lg">No articles found.</p>
+				<p class="text-lg text-ink-muted">No articles found.</p>
 				<button
 					type="button"
 					onclick={() => {
@@ -130,9 +123,9 @@
 				</button>
 			</div>
 		{:else}
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-				{#each filtered as blog}
-					<ScrollReveal class="h-full">
+			<div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+				{#each filtered as blog, i}
+					<ScrollReveal class="h-full" delay={(i % 3) * 80}>
 						<BlogCard {blog} />
 					</ScrollReveal>
 				{/each}

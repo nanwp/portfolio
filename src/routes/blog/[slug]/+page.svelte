@@ -43,16 +43,12 @@
 </svelte:head>
 
 <article class="relative">
-	<div
-		class="absolute inset-0 bg-gradient-to-b from-indigo-500/8 via-transparent to-transparent dark:from-indigo-500/[0.04] pointer-events-none h-[400px]"
-	></div>
-
-	<div class="container mx-auto px-6 pt-16 pb-20 relative">
+	<div class="container relative mx-auto px-5 pb-20 pt-28 sm:px-6 sm:pt-32">
 		<!-- Back link -->
 		<ScrollReveal>
 			<a
 				href="/blog"
-				class="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-800 dark:text-gray-500 dark:hover:text-gray-300 no-underline mb-10"
+				class="mono mb-10 inline-flex items-center gap-2 text-sm text-ink-muted no-underline hover:text-signal"
 			>
 				<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
 					<path
@@ -74,20 +70,18 @@
 					{/each}
 				</div>
 
-				<h1
-					class="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-6"
-				>
+				<h1 class="display mb-6 text-[clamp(2.1rem,6vw,3.75rem)] text-ink">
 					{blog.title}
 				</h1>
 
-				<div class="flex items-center gap-4 text-sm text-slate-500 dark:text-gray-500">
+				<div class="mono flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-faint">
 					<div class="flex items-center gap-2">
 						<div
-							class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-xs font-bold text-white"
+							class="display flex h-8 w-8 items-center justify-center rounded-md bg-signal text-sm text-[#160c07]"
 						>
 							N
 						</div>
-						<span class="text-slate-700 dark:text-gray-400">Nanda Wijaya Putra</span>
+						<span class="text-ink-muted">Nanda Wijaya Putra</span>
 					</div>
 					<span>&middot;</span>
 					<time>{formatDate(blog.date)}</time>
@@ -108,13 +102,13 @@
 
 		<!-- Share / actions -->
 		<ScrollReveal>
-			<div class="max-w-3xl mx-auto mt-12 pt-8 border-t border-slate-200 dark:border-white/[0.06]">
-				<div class="flex items-center justify-between">
+			<div class="mx-auto mt-12 max-w-3xl border-t border-white/[0.07] pt-8">
+				<div class="flex flex-wrap items-center justify-between gap-4">
 					<div class="flex flex-wrap gap-2">
 						{#each blog.tags as tag}
 							<a
 								href="/blog?tag={tag}"
-								class="badge text-[10px] no-underline hover:bg-slate-100 dark:hover:bg-white/10"
+								class="badge text-[10px] no-underline hover:border-signal/50 hover:text-ink"
 								>{tag}</a
 							>
 						{/each}
@@ -122,7 +116,7 @@
 					<button type="button" onclick={copyLink} class="btn-ghost text-xs cursor-pointer">
 						{#if copied}
 							<svg
-								class="w-4 h-4 text-emerald-600 dark:text-emerald-400"
+								class="h-4 w-4 text-lichen"
 								fill="none"
 								viewBox="0 0 24 24"
 								stroke="currentColor"
@@ -156,7 +150,7 @@
 		{#if related.length > 0}
 			<ScrollReveal>
 				<div class="max-w-3xl mx-auto mt-16">
-					<h2 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Related Posts</h2>
+					<h2 class="mb-6 text-2xl font-bold tracking-tight text-ink">Related posts</h2>
 					<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 						{#each related as post}
 							<BlogCard blog={post} />

@@ -1,7 +1,15 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
 
-	let { class: className = '', children }: { class?: string; children: Snippet } = $props();
+	let {
+		class: className = '',
+		delay = 0,
+		children
+	}: {
+		class?: string;
+		/** ms, for staggering siblings */ delay?: number;
+		children: Snippet;
+	} = $props();
 	let el: HTMLElement;
 
 	onMount(() => {
@@ -14,13 +22,13 @@
 					}
 				});
 			},
-			{ threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+			{ threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
 		);
 		observer.observe(el);
 		return () => observer.disconnect();
 	});
 </script>
 
-<div bind:this={el} class="reveal {className}">
+<div bind:this={el} class="reveal {className}" style:--delay="{delay}ms">
 	{@render children()}
 </div>

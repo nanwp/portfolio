@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Terminal from './Terminal.svelte';
+	import ScrollReveal from './ScrollReveal.svelte';
 	import { profile } from '$lib/data/profile';
 
 	let time = $state('--:--:--');
@@ -39,17 +40,19 @@
 </script>
 
 <footer id="contact" class="relative scroll-mt-24 border-t border-white/[0.06]">
-	<div class="container mx-auto grid gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
-		<div>
-			<p class="eyebrow mb-4">06 / Contact</p>
-			<h2 class="section-title text-white">Let's build something that stays up.</h2>
+	<div class="container mx-auto grid gap-12 px-5 py-20 sm:px-6 sm:py-28 lg:grid-cols-2">
+		<ScrollReveal>
+			<p class="eyebrow mb-5">06 / Contact</p>
+			<h2 class="display text-[clamp(2.3rem,7vw,4rem)] text-ink">
+				Let's build something that <span class="text-signal">stays up.</span>
+			</h2>
 			<p class="mt-5 max-w-md leading-relaxed text-ink-muted">
 				Looking for senior backend, DevOps or platform roles: payments, distributed systems,
 				infrastructure and observability are where I do my best work.
 			</p>
 
 			<div class="panel mt-8 max-w-md p-4">
-				<p class="flex items-center gap-2 text-sm text-white">
+				<p class="flex items-center gap-2 text-sm text-ink">
 					<span class="status-dot"></span>
 					{profile.availability}
 				</p>
@@ -59,20 +62,24 @@
 				</div>
 			</div>
 
-			<div class="mt-6 flex flex-wrap gap-3">
-				<span class="inline-flex">
-					<a href="mailto:{profile.email}" class="btn-glow !rounded-r-none">{profile.email}</a>
+			<div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+				<span class="flex min-w-0">
+					<a
+						href="mailto:{profile.email}"
+						class="btn-signal min-w-0 flex-1 justify-center !rounded-r-none sm:flex-none"
+						><span class="truncate">{profile.email}</span></a
+					>
 					<button
 						type="button"
 						onclick={copyEmail}
-						class="btn-mono !min-w-[5.75rem] !justify-center !rounded-l-none !border-l-0 !px-3 text-xs"
+						class="btn-mono !min-w-[5.5rem] shrink-0 !justify-center !rounded-l-none !border-l-0 !px-3 text-xs"
 						aria-label="Copy email address"
 					>
 						{copied ? 'copied ✓' : 'copy'}
 					</button>
 				</span>
 				<span class="sr-only" aria-live="polite">{copied ? 'Email copied to clipboard' : ''}</span>
-				<a href={profile.resumeUrl} class="btn-mono" download>Download CV (PDF) ↓</a>
+				<a href={profile.resumeUrl} class="btn-mono justify-center" download>Download CV (PDF) ↓</a>
 			</div>
 
 			<ul
@@ -84,22 +91,24 @@
 							href={s.href}
 							target={s.href.startsWith('http') ? '_blank' : undefined}
 							rel="noopener"
-							class="flex items-center justify-between py-3 text-ink-muted no-underline hover:text-white"
+							class="group flex min-h-12 items-center justify-between gap-4 py-3 text-ink-muted no-underline hover:text-ink"
 						>
-							<span>{s.label}</span>
-							<span class="text-ink-faint">{s.handle} ↗</span>
+							<span class="transition-transform duration-300 group-hover:translate-x-1.5"
+								>{s.label}</span
+							>
+							<span class="truncate text-ink-faint group-hover:text-signal">{s.handle} ↗</span>
 						</a>
 					</li>
 				{/each}
 			</ul>
-		</div>
+		</ScrollReveal>
 
-		<div class="flex flex-col gap-4">
+		<ScrollReveal class="flex min-w-0 flex-col gap-4" delay={120}>
 			<Terminal />
 			<p class="mono text-[11px] text-ink-faint">
 				commands: <span class="text-ink-muted">whoami · cv · stack · ping nanwp.com · contact</span>
 			</p>
-		</div>
+		</ScrollReveal>
 	</div>
 
 	<div class="border-t border-white/[0.06]">

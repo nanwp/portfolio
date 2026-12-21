@@ -110,20 +110,20 @@
 		></button>
 
 		<div
-			class="panel edge-light relative w-full max-w-lg overflow-hidden !bg-[#0d0d11]/95"
+			class="panel edge-light relative w-full max-w-lg overflow-hidden !bg-slate-matte/95"
 			role="dialog"
 			aria-modal="true"
 			aria-label="Command palette"
 		>
 			<div class="flex items-center gap-3 border-b border-white/[0.06] px-4">
-				<span class="mono text-cyan-glow">❯</span>
+				<span class="mono text-signal">❯</span>
 				<input
 					bind:this={input}
 					bind:value={query}
 					oninput={() => (active = 0)}
 					onkeydown={onListKey}
 					placeholder="Type a command or search…"
-					class="mono h-12 w-full border-0 bg-transparent p-0 text-sm text-white placeholder:text-ink-faint focus:ring-0 focus-visible:outline-none"
+					class="mono h-12 w-full border-0 bg-transparent p-0 text-sm text-ink placeholder:text-ink-faint focus:ring-0 focus-visible:outline-none"
 					aria-controls="palette-list"
 					aria-activedescendant={results[active] ? `cmd-${active}` : undefined}
 				/>
@@ -133,7 +133,9 @@
 			<ul id="palette-list" class="max-h-80 overflow-y-auto p-2" role="listbox">
 				{#each results as c, i (c.label)}
 					{#if i === 0 || results[i - 1].group !== c.group}
-						<li class="eyebrow px-2.5 pb-1 pt-2.5 !text-[10px]" role="presentation">{c.group}</li>
+						<li class="eyebrow plain px-2.5 pb-1 pt-2.5 !text-[10px]" role="presentation">
+							{c.group}
+						</li>
 					{/if}
 					<li
 						id="cmd-{i}"
@@ -141,7 +143,7 @@
 						aria-selected={i === active}
 						class="flex cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-sm transition-colors {i ===
 						active
-							? 'bg-white/[0.06] text-white'
+							? 'bg-white/[0.06] text-ink'
 							: 'text-ink-muted'}"
 						onmouseenter={() => (active = i)}
 						onclick={() => run(c)}

@@ -33,8 +33,8 @@
 >
 	<defs>
 		<radialGradient id="core-glow">
-			<stop offset="0" stop-color="#00F0FF" stop-opacity="0.35" />
-			<stop offset="1" stop-color="#00F0FF" stop-opacity="0" />
+			<stop offset="0" stop-color="#FF5B1F" stop-opacity="0.32" />
+			<stop offset="1" stop-color="#FF5B1F" stop-opacity="0" />
 		</radialGradient>
 	</defs>
 	<circle cx="200" cy="160" r="90" fill="url(#core-glow)" />
@@ -43,13 +43,13 @@
 		{@const B = nodes[b]}
 		<path
 			d="M{A.x} {A.y} Q {(A.x + B.x) / 2} {(A.y + B.y) / 2 - 30} {B.x} {B.y}"
-			stroke="rgba(0,240,255,0.18)"
+			stroke="rgba(237,230,217,0.14)"
 		/>
 		<path
 			class="packet"
 			style="animation-delay: {-i * 0.37}s"
 			d="M{A.x} {A.y} Q {(A.x + B.x) / 2} {(A.y + B.y) / 2 - 30} {B.x} {B.y}"
-			stroke={i % 3 ? '#00F0FF' : '#10B981'}
+			stroke={i % 3 ? '#FF5B1F' : '#B4C46F'}
 			stroke-width="2"
 			stroke-linecap="round"
 			pathLength="100"
@@ -62,10 +62,10 @@
 			width={i ? 18 : 44}
 			height={i ? 18 : 28}
 			rx="4"
-			fill="#15161c"
-			stroke="rgba(255,255,255,0.18)"
+			fill="#1d1a17"
+			stroke="rgba(237,230,217,0.2)"
 		/>
-		<circle cx={n.x} cy={n.y - (i ? 13 : 19)} r="1.6" fill="#10B981" />
+		<circle cx={n.x} cy={n.y - (i ? 13 : 19)} r="1.6" fill="#B4C46F" />
 	{/each}
 </svg>
 

@@ -12,7 +12,7 @@ export interface StackGroup {
 	/** which slab of the 3D core this maps to */
 	layer: string;
 	blurb: string;
-	accent: 'cyan' | 'emerald' | 'steel';
+	accent: 'signal' | 'lichen' | 'patina';
 	/** bento grid placement on lg screens */
 	span: string;
 	items: { name: string; note: string }[];
@@ -24,7 +24,7 @@ export const stack: StackGroup[] = [
 		title: 'Core Backend',
 		layer: 'L4 · services',
 		blurb: 'Typed, observable services that talk over gRPC and event streams.',
-		accent: 'cyan',
+		accent: 'signal',
 		span: 'lg:col-span-4 lg:row-span-2',
 		items: [
 			{ name: 'Go', note: 'primary · Echo, Gin' },
@@ -42,7 +42,7 @@ export const stack: StackGroup[] = [
 		title: 'Cloud & DevOps',
 		layer: 'L1 · platform',
 		blurb: 'Cloud and on-prem infrastructure, networks and pipelines I run myself.',
-		accent: 'steel',
+		accent: 'patina',
 		span: 'lg:col-span-2 lg:row-span-2',
 		items: [
 			{ name: 'Docker', note: 'everything ships as an image' },
@@ -59,7 +59,7 @@ export const stack: StackGroup[] = [
 		title: 'Data & Storage',
 		layer: 'L2 · state',
 		blurb: 'Picking the right store for each access pattern.',
-		accent: 'emerald',
+		accent: 'lichen',
 		span: 'lg:col-span-3',
 		items: [
 			{ name: 'PostgreSQL / MySQL', note: 'source of truth' },
@@ -73,7 +73,7 @@ export const stack: StackGroup[] = [
 		title: 'Observability',
 		layer: 'L3 · signals',
 		blurb: 'Logs, metrics and traces wired in from day one, not bolted on.',
-		accent: 'emerald',
+		accent: 'signal',
 		span: 'lg:col-span-3',
 		items: [
 			{ name: 'OpenTelemetry', note: 'distributed tracing' },

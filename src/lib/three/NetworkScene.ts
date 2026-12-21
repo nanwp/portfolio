@@ -100,9 +100,11 @@ export interface SceneOptions {
 	quality?: 'high' | 'low';
 }
 
-const CYAN = new THREE.Color('#00F0FF');
-const EMERALD = new THREE.Color('#10B981');
-const STEEL = new THREE.Color('#9aa0ab');
+// Mirrors the tokens in app.css.
+const SIGNAL = new THREE.Color('#FF5B1F');
+const LICHEN = new THREE.Color('#B4C46F');
+const PATINA = new THREE.Color('#86A8A2');
+const BONE = new THREE.Color('#A39B8D');
 
 const glowVertex = /* glsl */ `
 	attribute float aSize;
@@ -244,17 +246,17 @@ export class NetworkScene {
 		const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 		this.scene.environment = env;
 		this.scene.environmentIntensity = 0.6;
-		this.scene.fog = new THREE.FogExp2(0x070709, 0.028);
+		this.scene.fog = new THREE.FogExp2(0x11100e, 0.028);
 		this.disposables.push(env, pmrem);
 
-		this.scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-		const key = new THREE.DirectionalLight(0xffffff, 1.6);
+		this.scene.add(new THREE.AmbientLight(0xfff1e0, 0.35));
+		const key = new THREE.DirectionalLight(0xfff1e0, 1.6);
 		key.position.set(6, 10, 8);
-		// cyan rim from behind so dark metal reads as a silhouette against the near-black page
-		const rim = new THREE.DirectionalLight(CYAN, 2.4);
+		// signal-orange rim from behind so dark metal reads as a silhouette against the graphite page
+		const rim = new THREE.DirectionalLight(SIGNAL, 2.2);
 		rim.position.set(-8, 5, -12);
 		this.scene.add(key, rim);
-		const coreLight = new THREE.PointLight(CYAN, 18, 14, 1.6);
+		const coreLight = new THREE.PointLight(SIGNAL, 16, 14, 1.6);
 		this.core.add(coreLight);
 
 		this.scene.add(this.cluster);
@@ -274,12 +276,12 @@ export class NetworkScene {
 	// ── construction ────────────────────────────────────────────────────────────
 
 	private buildCore() {
-		const accents = [STEEL, CYAN, EMERALD, CYAN];
+		const accents = [PATINA, LICHEN, SIGNAL, SIGNAL];
 		for (let i = 0; i < LAYERS.length; i++) {
 			const r = 1.75 - i * 0.18;
 			const geo = new THREE.CylinderGeometry(r, r, 0.2, 8, 1);
 			const mat = new THREE.MeshStandardMaterial({
-				color: 0x1c1e26,
+				color: 0x221f1b,
 				metalness: 0.9,
 				roughness: 0.3,
 				emissive: accents[i],
@@ -318,14 +320,14 @@ export class NetworkScene {
 		];
 		const edgeGeos = geos.map((g) => new THREE.EdgesGeometry(g));
 		const bodyMat = new THREE.MeshStandardMaterial({
-			color: 0x23252e,
+			color: 0x2a2622,
 			metalness: 0.95,
 			roughness: 0.28
 		});
 		const edgeMat = new THREE.LineBasicMaterial({
-			color: 0xffffff,
+			color: 0xede6d9,
 			transparent: true,
-			opacity: 0.3
+			opacity: 0.28
 		});
 		this.disposables.push(...geos, ...edgeGeos, bodyMat, edgeMat);
 
@@ -361,7 +363,7 @@ export class NetworkScene {
 		const size = new Float32Array(count);
 		const alpha = new Float32Array(count);
 		for (let i = 0; i < count; i++) {
-			(rand() > 0.3 ? EMERALD : CYAN).toArray(col, i * 3);
+			(rand() > 0.3 ? LICHEN : SIGNAL).toArray(col, i * 3);
 			size[i] = 3;
 			alpha[i] = 0.9;
 		}
@@ -417,7 +419,7 @@ export class NetworkScene {
 		const geo = new THREE.BufferGeometry();
 		geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 		this.fibreMat = new THREE.LineBasicMaterial({
-			color: CYAN,
+			color: SIGNAL,
 			transparent: true,
 			opacity: 0.14,
 			blending: THREE.AdditiveBlending,
@@ -435,7 +437,7 @@ export class NetworkScene {
 				curve: Math.floor(rand() * this.curves.length),
 				t: rand(),
 				speed: 0.12 + rand() * 0.28,
-				color: rand() > 0.35 ? CYAN : EMERALD
+				color: rand() > 0.35 ? SIGNAL : LICHEN
 			});
 		}
 
@@ -469,7 +471,7 @@ export class NetworkScene {
 			.filter((i) => i % 4 === 1 || NetworkScene.ANCHORS.includes(i));
 		for (const node of picks) {
 			const mat = new THREE.MeshBasicMaterial({
-				color: EMERALD,
+				color: LICHEN,
 				transparent: true,
 				opacity: 0,
 				blending: THREE.AdditiveBlending,
@@ -498,7 +500,7 @@ export class NetworkScene {
 				[r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * 0.6, r * Math.sin(ph) * Math.sin(th)],
 				i * 3
 			);
-			STEEL.toArray(col, i * 3);
+			BONE.toArray(col, i * 3);
 			size[i] = 0.6 + rand() * 1.2;
 			alpha[i] = 0.25 + rand() * 0.35;
 		}
@@ -511,7 +513,7 @@ export class NetworkScene {
 		this.glowMats.push(mat);
 		this.scene.add(new THREE.Points(geo, mat));
 
-		const grid = new THREE.PolarGridHelper(16, 16, 10, 64, 0x2a2d36, 0x1a1c22);
+		const grid = new THREE.PolarGridHelper(16, 16, 10, 64, 0x35302a, 0x211e1a);
 		grid.position.y = -4.2;
 		(grid.material as THREE.Material).transparent = true;
 		(grid.material as THREE.Material).opacity = 0.5;
